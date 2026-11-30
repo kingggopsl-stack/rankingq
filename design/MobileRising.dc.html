@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>RankingQ 실시간 급상승 (모바일)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1640px; overflow: hidden; background: #F9FAFB; color: #111827; font-family: 'Noto Sans KR', system-ui, sans-serif; letter-spacing: -0.01em">
+
+<header style="height: 56px; padding: 0 8px 0 16px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF">
+<a href="MobileHome.dc.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #111827">
+<span style="width: 28px; height: 28px; border-radius: 8px; background: #2563EB; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">Q</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.03em">RankingQ</span>
+</a>
+<button type="button" aria-label="검색" style="width: 44px; height: 44px; border: 0; background: transparent; color: #111827; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button>
+</header>
+
+<section style="padding: 12px 16px 0; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px">
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #B91C1C"><span style="width: 7px; height: 7px; border-radius: 50%; background: #EF4444"></span>LIVE · 1분 전 업데이트</span>
+<h1 style="margin: 0; font-size: 26px; font-weight: 900; letter-spacing: -0.03em">실시간 급상승</h1>
+<p style="margin: 0; font-size: 14px; color: #4B5563">최근 1시간 동안 표가 가장 빠르게 늘고 있어요</p>
+<div role="tablist" aria-label="급상승 보기" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 10px; border-bottom: 1px solid #E5E7EB">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+<button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="height: 48px; border: 0; background: transparent; font-family: inherit; font-size: 15px; font-weight: 700; color: {{t.fg}}; box-shadow: {{t.line}}; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</div>
+</section>
+
+<main style="padding: 16px 16px 110px; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{isItems}}" hint-placeholder-val="{{ true }}">
+<a href="MobileProduct.dc.html" style="display: flex; flex-direction: column; background: #111827; border-radius: 20px; overflow: hidden; text-decoration: none; color: #FFFFFF">
+<div style="position: relative; height: 170px">
+<img src="/_blob/849baf3465989d7bce5546960e241bd1" alt="데일리 러너 X 제품 사진" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span style="position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: #F97316; color: #111827; font-size: 12px; font-weight: 700">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"></path><path d="M16 7h6v6"></path></svg>지금 가장 빠르게 오르는 중</span>
+</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; color: #D1D5DB">2026 러닝화 TOP 7</span>
+<strong style="font-size: 20px">데일리 러너 X</strong>
+<div style="display: flex; gap: 8px">
+<span style="flex: 1; padding: 10px; border-radius: 10px; background: rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #D1D5DB">1시간 득표</span><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 17px">+412표</strong></span>
+<span style="flex: 1; padding: 10px; border-radius: 10px; background: rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #D1D5DB">순위 변화</span><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 17px">6위 → 3위</strong></span>
+</div>
+</div>
+</a>
+
+<section aria-label="급상승 아이템" style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px">
+<span style="flex: 0 0 22px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; text-align: center">{{it.n}}</span>
+<img src="{{it.img}}" alt="" style="flex: 0 0 52px; width: 52px; height: 52px; border-radius: 10px; object-fit: cover">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<strong style="font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.name}}</strong>
+<span style="font-size: 11px; color: #4B5563; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.ranking}}</span>
+<span style="font-size: 12px; font-weight: 700; color: #1D4ED8">▲{{it.up}} · 1시간 +{{it.gain}}표</span>
+</div>
+<svg width="56" height="28" viewBox="0 0 56 28" role="img" aria-label="최근 1시간 득표 추이 상승">
+<polyline points="{{it.points}}" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+</svg>
+<button type="button" onClick="{{it.vote}}" disabled="{{it.voted}}" aria-pressed="{{it.pressed}}" aria-label="{{it.aria}}" style="flex: 0 0 48px; height: 48px; border-radius: 12px; border: 1.5px solid {{it.bd}}; background: {{it.bg}}; color: {{it.fg}}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="{{it.fill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18v-6H5l7-7 7 7h-4v6H9z"></path></svg>
+</button>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{isRankings}}" hint-placeholder-val="{{ false }}">
+<section aria-label="급상승 랭킹" style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{rankings}}" as="r" hint-placeholder-count="5">
+<a href="MobileDetail.dc.html" style="display: flex; gap: 12px; padding: 12px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; text-decoration: none; color: #111827">
+<img src="{{r.img}}" alt="" style="flex: 0 0 84px; width: 84px; height: 84px; border-radius: 12px; object-fit: cover">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 700; color: #1D4ED8">{{r.n}}위 · 1시간 +{{r.gain}}표</span>
+<strong style="font-size: 15px; line-height: 1.4">{{r.title}}</strong>
+<span style="font-size: 12px; color: #4B5563">지금 {{r.people}}명이 투표 중</span>
+</div>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="align-self: center"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+</sc-for>
+</section>
+</sc-if>
+
+<p style="margin: 0; padding: 12px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E5E7EB; font-size: 12px; line-height: 1.6; color: #4B5563">급상승은 최근 1시간 득표 증가량으로 계산해요. 짧은 시간에 몰린 비정상 투표는 자동으로 제외됩니다.</p>
+</main>
+
+<nav aria-label="하단 메뉴" style="position: absolute; left: 0; right: 0; bottom: 0; height: 72px; padding-bottom: 8px; background: #FFFFFF; border-top: 1px solid #E5E7EB; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+<a href="MobileHome.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #4B5563; font-size: 11px; font-weight: 700; text-decoration: none">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg>홈</a>
+<a href="MobileRising.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #2563EB; font-size: 11px; font-weight: 700; text-decoration: none">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"></path><path d="M16 7h6v6"></path></svg>급상승</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #4B5563; font-size: 11px; font-weight: 700; text-decoration: none">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18v-6H5l7-7 7 7h-4v6H9z"></path></svg>내 투표</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #4B5563; font-size: 11px; font-weight: 700; text-decoration: none">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>제안</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1640}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'items', voted: [] };
+  }
+  renderVals() {
+    const raw = [
+      { id: 'r1', name: '데일리 러너 X', ranking: '2026 러닝화 TOP 7', img: '/_blob/849baf3465989d7bce5546960e241bd1', up: 3, gain: 412, s: [3, 5, 4, 8, 11, 16, 22] },
+      { id: 'r2', name: '무브키 75', ranking: '재택근무 기계식 키보드 TOP 7', img: '/_blob/a9584cc65944e4a473f069322ceaa6ec', up: 2, gain: 288, s: [4, 4, 6, 7, 9, 13, 18] },
+      { id: 'r3', name: '사일런스 원', ranking: '노이즈캔슬링 헤드폰 TOP 7', img: '/_blob/e26cb044871bfe17f349da6ff5c8e181', up: 2, gain: 251, s: [6, 5, 7, 9, 10, 12, 17] },
+      { id: 'r4', name: '에어라이트 플로우', ranking: '2026 러닝화 TOP 7', img: '/_blob/414a37e532d34b50d35a7ffbaf44a66b', up: 1, gain: 196, s: [5, 6, 6, 8, 9, 11, 14] },
+      { id: 'r5', name: '쿡미니 3.5L', ranking: '1인 가구 에어프라이어 TOP 5', img: '/_blob/90d0052cf5c62cf3667e8b5e3a2b0299', up: 1, gain: 143, s: [7, 6, 8, 8, 10, 11, 13] },
+      { id: 'r6', name: '어저스터블 덤벨 20kg', ranking: '홈트 입문 장비 TOP 6', img: '/_blob/4eda6b2e0067fcb35a9b02bd160585f8', up: 1, gain: 118, s: [6, 7, 7, 8, 8, 10, 12] }
+    ];
+    const items = raw.map((x, i) => {
+      const voted = this.state.voted.includes(x.id);
+      const pts = x.s.map((v, j) => (2 + j * 52 / 6).toFixed(1) + ',' + (26 - v).toFixed(1)).join(' ');
+      return {
+        ...x,
+        n: i + 1,
+        points: pts,
+        voted,
+        pressed: voted ? 'true' : 'false',
+        aria: voted ? x.name + ' 투표 완료' : x.name + '에 투표하기',
+        bg: voted ? '#2563EB' : '#FFFFFF',
+        fg: voted ? '#FFFFFF' : '#374151',
+        bd: voted ? '#2563EB' : '#D1D5DB',
+        fill: voted ? 'currentColor' : 'none',
+        vote: () => { if (!voted) this.setState({ voted: [...this.state.voted, x.id] }); }
+      };
+    });
+    const rankings = [
+      { title: '재택근무 기계식 키보드 TOP 7', img: '/_blob/a9584cc65944e4a473f069322ceaa6ec', gain: 1204, people: 386 },
+      { title: '2026 러닝화 TOP 7', img: '/_blob/b872e0cb691758fa0c35b3e2c5b5a113', gain: 1102, people: 1482 },
+      { title: '노이즈캔슬링 헤드폰 TOP 7', img: '/_blob/e26cb044871bfe17f349da6ff5c8e181', gain: 874, people: 412 },
+      { title: '편의점 단백질 간식 TOP 10', img: '/_blob/556b4fc387d1578fae4e2ad0a7d8e812', gain: 530, people: 207 },
+      { title: '1인 가구 에어프라이어 TOP 5', img: '/_blob/90d0052cf5c62cf3667e8b5e3a2b0299', gain: 466, people: 158 }
+    ].map((r, i) => ({ ...r, n: i + 1, gain: r.gain.toLocaleString('ko-KR'), people: r.people.toLocaleString('ko-KR') }));
+    const tab = this.state.tab;
+    const tabs = [['items', '급상승 아이템'], ['rankings', '급상승 랭킹']].map(([k, label]) => ({
+      label,
+      sel: k === tab ? 'true' : 'false',
+      fg: k === tab ? '#111827' : '#6B7280',
+      line: k === tab ? 'inset 0 -2px 0 #111827' : 'none',
+      pick: () => this.setState({ tab: k })
+    }));
+    return { items, rankings, tabs, isItems: tab === 'items', isRankings: tab === 'rankings' };
+  }
+}
+</script>
+</body>
+</html>

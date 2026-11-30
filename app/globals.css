@@ -1,26 +1,29 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* 디자인 시안(design/)의 색과 글꼴 */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-bg: #f9fafb;
+  --color-card: #ffffff;
+  --color-ink: #111827;
+  --color-muted: #4b5563;
+  --color-line: #e5e7eb;
+  --color-brand: #2563eb;
+  --color-brand-dark: #1d4ed8;
+  --color-brand-soft: #dbeafe;
+  --color-hot: #f97316;
+  --color-gold: #fbbf24;
+  --color-gold-ink: #78350f;
+  --color-silver: #e5e7eb;
+  --color-silver-ink: #374151;
+  --color-bronze: #fed7aa;
+  --color-bronze-ink: #9a3412;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-noto), system-ui, sans-serif;
+  --font-num: var(--font-grotesk), var(--font-noto), sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  letter-spacing: -0.01em;
 }

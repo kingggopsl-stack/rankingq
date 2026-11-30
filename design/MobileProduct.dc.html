@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>RankingQ 제품 상세 (모바일)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 2120px; overflow: hidden; background: #F9FAFB; color: #111827; font-family: 'Noto Sans KR', system-ui, sans-serif; letter-spacing: -0.01em">
+
+<header style="height: 56px; padding: 0 4px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF">
+<a href="MobileDetail.dc.html" aria-label="랭킹으로 돌아가기" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #111827">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+<span style="font-size: 15px; font-weight: 700">제품 상세</span>
+<button type="button" aria-label="공유하기" style="width: 44px; height: 44px; border: 0; background: transparent; color: #111827; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 13.5 6.8 4"></path><path d="m15.4 6.5-6.8 4"></path></svg></button>
+</header>
+
+<section style="background: #FFFFFF; padding-bottom: 20px">
+<div style="position: relative">
+<img src="{{mainImg}}" alt="클라우드 스트라이드 5 제품 사진" style="display: block; width: 390px; height: 300px; object-fit: cover">
+<span style="position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 999px; background: #FBBF24; color: #78350F; font-size: 12px; font-weight: 700">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.6 5.8 21 7 14 2 9.3 9 8.5z"></path></svg>러닝화 랭킹 1위</span>
+</div>
+<div role="group" aria-label="사진 선택" style="display: flex; gap: 8px; padding: 12px 16px 0">
+<sc-for list="{{thumbs}}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{t.pick}}" aria-label="{{t.label}}" aria-pressed="{{t.pressed}}" style="width: 60px; height: 60px; padding: 0; border-radius: 10px; overflow: hidden; border: 2px solid {{t.bd}}; background: #F3F4F6; cursor: pointer">
+<img src="{{t.src}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>
+</sc-for>
+</div>
+<div style="padding: 16px 16px 0; display: flex; flex-direction: column; gap: 8px">
+<a href="MobileBrand.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 2px; min-height: 32px; font-size: 13px; font-weight: 700; color: #4B5563; text-decoration: none">클라우드런
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+<h1 style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 900; letter-spacing: -0.03em">클라우드 스트라이드 5</h1>
+<div style="display: flex; align-items: baseline; gap: 8px">
+<strong style="font-family: 'Space Grotesk', sans-serif; font-size: 24px">159,000<span style="font-family: 'Noto Sans KR', sans-serif; font-size: 16px">원</span></strong>
+<span style="font-size: 13px; color: #4B5563">최저가 기준 · 3곳 비교</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="font-size: 12px; color: #374151; background: #F3F4F6; padding: 4px 9px; border-radius: 6px">장거리</span>
+<span style="font-size: 12px; color: #374151; background: #F3F4F6; padding: 4px 9px; border-radius: 6px">맥스 쿠셔닝</span>
+<span style="font-size: 12px; color: #374151; background: #F3F4F6; padding: 4px 9px; border-radius: 6px">입문 추천</span>
+</div>
+</div>
+</section>
+
+<main style="padding: 16px 16px 120px; display: flex; flex-direction: column; gap: 14px">
+<section aria-labelledby="p-rank" style="padding: 16px; background: #FFFFFF; border: 1px solid {{cardBd}}; border-radius: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h2 id="p-rank" style="margin: 0; font-size: 15px; font-weight: 700">실시간 랭킹 현황</h2>
+<a href="MobileDetail.dc.html" style="font-size: 12px; font-weight: 700; text-decoration: none">랭킹 전체 보기</a>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: #F9FAFB">
+<span style="flex: 0 0 40px; height: 40px; border-radius: 12px; background: #FBBF24; color: #78350F; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px">1</span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<strong style="font-size: 14px">2026 러닝화 TOP 7</strong>
+<span style="font-size: 12px; color: #4B5563">2위와 <strong style="color: #111827">{{gap}}표</strong> 차이</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div style="padding: 10px 12px; border-radius: 10px; border: 1px solid #F3F4F6"><span style="font-size: 11px; color: #4B5563">총 득표</span><div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">{{votesLabel}}</div></div>
+<div style="padding: 10px 12px; border-radius: 10px; border: 1px solid #F3F4F6"><span style="font-size: 11px; color: #4B5563">득표율</span><div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #2563EB">20.4%</div></div>
+</div>
+</section>
+
+<section aria-labelledby="p-eval" style="padding: 16px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<h2 id="p-eval" style="margin: 0; font-size: 15px; font-weight: 700">에디터 평가</h2>
+<span style="font-size: 12px; color: #4B5563">5점 만점 · 실측 312km</span>
+</div>
+<sc-for list="{{scores}}" as="s" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px">
+<span style="flex: 0 0 52px; color: #374151">{{s.label}}</span>
+<div style="flex: 1; height: 8px; border-radius: 4px; background: #F3F4F6"><div style="width: {{s.w}}; height: 8px; border-radius: 4px; background: #2563EB"></div></div>
+<strong style="flex: 0 0 28px; text-align: right; font-family: 'Space Grotesk', sans-serif">{{s.v}}</strong>
+</div>
+</sc-for>
+<p style="margin: 0; padding: 12px; border-radius: 10px; background: #EFF6FF; font-size: 13px; line-height: 1.65; color: #1E3A8A">“30km 넘게 달려도 발바닥이 편한 몇 안 되는 신발. 속도보다 편안함이 우선인 러너에게 추천해요.”</p>
+</section>
+
+<section aria-labelledby="p-spec" style="padding: 16px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="p-spec" style="margin: 0; font-size: 15px; font-weight: 700">핵심 스펙</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div style="padding: 12px; border-radius: 10px; background: #F9FAFB; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #4B5563">무게 (270mm)</span><strong style="font-size: 15px">285g</strong></div>
+<div style="padding: 12px; border-radius: 10px; background: #F9FAFB; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #4B5563">힐-토 드롭</span><strong style="font-size: 15px">8mm</strong></div>
+<div style="padding: 12px; border-radius: 10px; background: #F9FAFB; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #4B5563">추천 용도</span><strong style="font-size: 15px">장거리 · 회복주</strong></div>
+<div style="padding: 12px; border-radius: 10px; background: #F9FAFB; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #4B5563">발볼</span><strong style="font-size: 15px">넓은 편</strong></div>
+</div>
+</section>
+
+<section aria-labelledby="p-cmp" style="padding: 16px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<h2 id="p-cmp" style="margin: 0; font-size: 15px; font-weight: 700">라이벌 비교</h2>
+<span style="font-size: 12px; color: #4B5563">vs 2위</span>
+</div>
+<table style="width: 100%; border-collapse: collapse; font-size: 13px">
+<thead><tr style="color: #4B5563"><th scope="col" style="text-align: left; font-weight: 500; padding: 8px 0"></th><th scope="col" style="text-align: right; padding: 8px 0; color: #1D4ED8">스트라이드 5</th><th scope="col" style="text-align: right; padding: 8px 0; font-weight: 700">템포 레이서</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #F3F4F6"><th scope="row" style="text-align: left; font-weight: 500; color: #4B5563; padding: 10px 0">현재 순위</th><td style="text-align: right; font-weight: 700; color: #1D4ED8">1위</td><td style="text-align: right">2위</td></tr>
+<tr style="border-top: 1px solid #F3F4F6"><th scope="row" style="text-align: left; font-weight: 500; color: #4B5563; padding: 10px 0">가격</th><td style="text-align: right; font-weight: 700; color: #1D4ED8">159,000원</td><td style="text-align: right">249,000원</td></tr>
+<tr style="border-top: 1px solid #F3F4F6"><th scope="row" style="text-align: left; font-weight: 500; color: #4B5563; padding: 10px 0">무게</th><td style="text-align: right">285g</td><td style="text-align: right; font-weight: 700">212g</td></tr>
+<tr style="border-top: 1px solid #F3F4F6"><th scope="row" style="text-align: left; font-weight: 500; color: #4B5563; padding: 10px 0">쿠셔닝</th><td style="text-align: right; font-weight: 700; color: #1D4ED8">4.8</td><td style="text-align: right">3.6</td></tr>
+<tr style="border-top: 1px solid #F3F4F6"><th scope="row" style="text-align: left; font-weight: 500; color: #4B5563; padding: 10px 0">이런 분께</th><td style="text-align: right">편한 장거리</td><td style="text-align: right">기록 단축</td></tr>
+</tbody>
+</table>
+</section>
+
+<section aria-labelledby="p-rev" style="padding: 16px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px">
+<h2 id="p-rev" style="margin: 0; font-size: 15px; font-weight: 700">실착 한줄평</h2>
+<a href="#" style="font-size: 12px; font-weight: 700; text-decoration: none">전체 52개</a>
+</div>
+<div style="padding: 10px 0; border-top: 1px solid #F3F4F6"><div style="font-size: 12px; color: #4B5563; margin-bottom: 4px"><strong style="color: #111827">한강러너21</strong> · 주 4회 러닝</div><p style="margin: 0; font-size: 14px; line-height: 1.6">하프 마라톤까지 물집 하나 없었어요. 쿠션이 오래가요.</p></div>
+<div style="padding: 10px 0; border-top: 1px solid #F3F4F6"><div style="font-size: 12px; color: #4B5563; margin-bottom: 4px"><strong style="color: #111827">새벽조깅</strong> · 입문 6개월</div><p style="margin: 0; font-size: 14px; line-height: 1.6">무릎이 덜 아파서 꾸준히 달리게 됐습니다. 다만 조금 무거워요.</p></div>
+</section>
+</main>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 20px; background: #FFFFFF; border-top: 1px solid #E5E7EB; display: flex; gap: 8px">
+<a href="#" style="flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid #D1D5DB; color: #111827; font-size: 14px; font-weight: 700; text-decoration: none">최저가 보기
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a>
+<button type="button" onClick="{{vote}}" disabled="{{voted}}" aria-pressed="{{pressed}}" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 52px; border-radius: 14px; border: 0; background: {{voteBg}}; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="{{iconFill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18v-6H5l7-7 7 7h-4v6H9z"></path></svg>{{voteText}}</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2120}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { img: 0, voted: false, votes: 2841 };
+  }
+  componentDidMount() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('voted_items') || '[]');
+      if (Array.isArray(saved) && saved.includes('i1')) this.setState({ voted: true });
+    } catch (e) {}
+  }
+  renderVals() {
+    const imgs = ['/_blob/5d7c52e4ee083e37d12dc2a28e15ad7e', '/_blob/3717cf8cf66db288035362b078304633', '/_blob/9a57ed45e7d4195ccacdb0cbbf3a7226'];
+    const thumbs = imgs.map((src, i) => ({
+      src,
+      label: '사진 ' + (i + 1) + ' 보기',
+      pressed: i === this.state.img ? 'true' : 'false',
+      bd: i === this.state.img ? '#2563EB' : 'transparent',
+      pick: () => this.setState({ img: i })
+    }));
+    const scores = [['쿠셔닝', 4.8], ['착화감', 4.7], ['내구성', 4.5], ['반발력', 4.1], ['경량성', 3.9]].map(([label, v]) => ({ label, v: v.toFixed(1), w: (v / 5 * 100) + '%' }));
+    const voted = this.state.voted;
+    return {
+      mainImg: imgs[this.state.img],
+      thumbs,
+      scores,
+      votesLabel: this.state.votes.toLocaleString('ko-KR'),
+      gap: (this.state.votes - 2513).toLocaleString('ko-KR'),
+      voted,
+      pressed: voted ? 'true' : 'false',
+      voteText: voted ? '투표 완료 · 감사합니다' : '이 제품에 투표하기',
+      voteBg: voted ? '#1E40AF' : '#2563EB',
+      iconFill: voted ? 'currentColor' : 'none',
+      cardBd: voted ? '#93C5FD' : '#E5E7EB',
+      vote: () => {
+        if (this.state.voted) return;
+        try {
+          const saved = JSON.parse(localStorage.getItem('voted_items') || '[]');
+          localStorage.setItem('voted_items', JSON.stringify([...(Array.isArray(saved) ? saved : []), 'i1']));
+        } catch (e) {}
+        this.setState({ voted: true, votes: this.state.votes + 1 });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

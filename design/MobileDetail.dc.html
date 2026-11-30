@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>RankingQ 랭킹 상세 (모바일)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 2200px; overflow: hidden; background: #F9FAFB; color: #111827; font-family: 'Noto Sans KR', system-ui, sans-serif; letter-spacing: -0.01em">
+
+<header style="height: 56px; padding: 0 4px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<a href="MobileHome.dc.html" aria-label="뒤로 가기" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #111827">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+<span style="font-size: 16px; font-weight: 700">러닝화 랭킹</span>
+<div style="display: flex">
+<button type="button" aria-label="공유하기" style="width: 44px; height: 44px; border: 0; background: transparent; color: #111827; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 13.5 6.8 4"></path><path d="m15.4 6.5-6.8 4"></path></svg></button>
+<button type="button" aria-label="{{saveAria}}" aria-pressed="{{savedPressed}}" onClick="{{toggleSave}}" style="width: 44px; height: 44px; border: 0; background: transparent; color: {{saveFg}}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="{{saveFill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg></button>
+</div>
+</header>
+
+<section style="background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<img src="/_blob/b872e0cb691758fa0c35b3e2c5b5a113" alt="마라톤 대회에서 달리는 러너들" style="display: block; width: 390px; height: 170px; object-fit: cover">
+<div style="padding: 18px 16px 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="font-size: 12px; font-weight: 700; color: #1E40AF; background: #DBEAFE; padding: 4px 10px; border-radius: 999px">스포츠</span>
+<span style="font-size: 12px; font-weight: 700; color: #374151; background: #F3F4F6; padding: 4px 10px; border-radius: 999px">에디터 픽</span>
+<span style="font-size: 12px; font-weight: 700; color: #B91C1C; background: #FEE2E2; padding: 4px 10px; border-radius: 999px">D-3 마감</span>
+</div>
+<h1 style="margin: 0; font-size: 26px; line-height: 1.3; font-weight: 900; letter-spacing: -0.03em">2026 러닝화 TOP 7</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; color: #4B5563">
+<span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #22C55E"></span>방금 업데이트</span>
+<span>총 <strong style="color: #111827; font-family: 'Space Grotesk', sans-serif">{{totalLabel}}</strong>표</span>
+<span>1,482명 참여 중</span>
+</div>
+<div style="display: flex; gap: 10px; padding: 12px; border-radius: 12px; background: #F9FAFB">
+<span style="flex: 0 0 32px; height: 32px; border-radius: 50%; background: #2563EB; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">에디터</span>
+<p style="margin: 0; font-size: 13px; line-height: 1.65; color: #374151">7켤레로 총 312km를 달렸어요. 지금 순위는 오직 여러분의 투표로 정해집니다.</p>
+</div>
+</div>
+</section>
+
+<section aria-label="실시간 득표율" style="margin: 16px 16px 0; padding: 16px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-size: 15px; font-weight: 700">실시간 득표율 TOP 3</h2>
+<span style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #B91C1C"><span style="width: 6px; height: 6px; border-radius: 50%; background: #EF4444"></span>LIVE</span>
+</div>
+<div style="display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: #F3F4F6">
+<div style="width: {{w1}}; background: #2563EB"></div><div style="width: {{w2}}; background: #60A5FA"></div><div style="width: {{w3}}; background: #F59E0B"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 12px">
+<sc-for list="{{legend}}" as="l" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 10px; height: 10px; border-radius: 3px; background: {{l.color}}"></span><span style="flex: 1; color: #374151">{{l.name}}</span><strong style="font-family: 'Space Grotesk', sans-serif">{{l.share}}%</strong></div>
+</sc-for>
+</div>
+</section>
+
+<section aria-label="랭킹 순위" style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #4B5563">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+로그인 없이 아이템마다 1번 투표할 수 있어요</div>
+<sc-for list="{{rows}}" as="it" hint-placeholder-count="7">
+<article style="display: flex; align-items: flex-start; gap: 10px; padding: 12px; background: #FFFFFF; border: 1px solid {{it.border}}; border-radius: 16px; box-shadow: {{it.ring}}">
+<div style="flex: 0 0 28px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding-top: 2px">
+<span style="width: 28px; height: 28px; border-radius: 8px; background: {{it.badgeBg}}; color: {{it.badgeFg}}; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px">{{it.rank}}</span>
+<span style="font-size: 10px; font-weight: 700; color: {{it.deltaColor}}">{{it.deltaLabel}}</span>
+</div>
+<img src="{{it.img}}" alt="{{it.name}} 제품 사진" style="flex: 0 0 64px; width: 64px; height: 64px; border-radius: 12px; object-fit: cover">
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<a href="MobileProduct.dc.html" style="font-size: 15px; line-height: 1.35; font-weight: 700; color: #111827; text-decoration: none">{{it.name}}</a>
+<span style="font-size: 12px; color: #4B5563">{{it.brand}} · {{it.tag}}</span>
+<div style="display: flex; align-items: center; gap: 6px">
+<div style="flex: 1; height: 5px; border-radius: 3px; background: #F3F4F6"><div style="width: {{it.barW}}; height: 5px; border-radius: 3px; background: {{it.barColor}}"></div></div>
+<span style="font-size: 11px; font-weight: 700; color: #4B5563">{{it.share}}%</span>
+</div>
+<a href="#" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 10px; margin-top: 2px; border-radius: 8px; border: 1px solid #E5E7EB; font-size: 12px; font-weight: 700; color: #111827; text-decoration: none">최저가 보기
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a>
+</div>
+<button type="button" onClick="{{it.vote}}" disabled="{{it.voted}}" aria-pressed="{{it.pressed}}" aria-label="{{it.voteAria}}" style="flex: 0 0 58px; height: 72px; border-radius: 14px; border: 1.5px solid {{it.voteBd}}; background: {{it.voteBg}}; color: {{it.voteFg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; cursor: {{it.cursor}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="{{it.iconFill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18v-6H5l7-7 7 7h-4v6H9z"></path></svg>
+{{it.votesLabel}}
+<span style="font-family: 'Noto Sans KR', sans-serif; font-size: 10px">{{it.voteText}}</span>
+</button>
+</article>
+</sc-for>
+</section>
+
+<section aria-labelledby="mc-title" style="margin: 0 16px; padding: 16px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px">
+<h2 id="mc-title" style="margin: 0; font-size: 17px; font-weight: 900">러너 실착 한줄평</h2>
+<a href="#" style="font-size: 13px; font-weight: 700; text-decoration: none">전체 148개</a>
+</div>
+<div style="padding: 12px 0; border-top: 1px solid #F3F4F6; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 12px"><strong style="font-size: 13px">한강러너21</strong><span style="color: #1D4ED8; background: #EFF6FF; padding: 1px 6px; border-radius: 6px; font-weight: 700">클라우드 스트라이드 5</span><span style="color: #6B7280">15분 전</span></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6">발볼 넓은 편인데 하프 마라톤까지 물집 하나 없었어요.</p>
+</div>
+<div style="padding: 12px 0; border-top: 1px solid #F3F4F6; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 12px"><strong style="font-size: 13px">마라톤초보</strong><span style="color: #1D4ED8; background: #EFF6FF; padding: 1px 6px; border-radius: 6px; font-weight: 700">데일리 러너 X</span><span style="color: #6B7280">42분 전</span></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6">입문용으로 이 가격에 이 정도면 충분합니다. 첫 10km 완주!</p>
+</div>
+<a href="#" style="display: flex; align-items: center; justify-content: center; height: 44px; margin-top: 4px; border-radius: 10px; background: #F3F4F6; color: #111827; font-size: 14px; font-weight: 700; text-decoration: none">한줄평 남기기</a>
+</section>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 20px; background: #FFFFFF; border-top: 1px solid #E5E7EB; display: flex; align-items: center; gap: 12px">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; color: #4B5563">내가 투표한 아이템</span>
+<strong style="font-size: 16px"><span style="font-family: 'Space Grotesk', sans-serif; color: #2563EB">{{votedCount}}</span> / 7</strong>
+</div>
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; height: 48px; padding: 0 18px; border-radius: 12px; background: #111827; color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>후보 제안하기</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      items: [
+        { id: 'i1', name: '클라우드 스트라이드 5', brand: '클라우드런', tag: '장거리', img: '/_blob/5d7c52e4ee083e37d12dc2a28e15ad7e', votes: 2841, prev: 1 },
+        { id: 'i2', name: '템포 레이서 프로', brand: '스프린트랩', tag: '카본 레이싱', img: '/_blob/c48f976028a1fa4ce9777e84c2f21da4', votes: 2513, prev: 3 },
+        { id: 'i3', name: '데일리 러너 X', brand: '에이스핏', tag: '가성비', img: '/_blob/849baf3465989d7bce5546960e241bd1', votes: 2512, prev: 2 },
+        { id: 'i4', name: '트레일 그립 GTX', brand: '마운틴웍스', tag: '트레일', img: '/_blob/06aa57267daa438b9104bf519f3fde3a', votes: 1903, prev: 4 },
+        { id: 'i5', name: '에어라이트 플로우', brand: '클라우드런', tag: '초경량', img: '/_blob/414a37e532d34b50d35a7ffbaf44a66b', votes: 1766, prev: 6 },
+        { id: 'i6', name: '스테이블 가이드 12', brand: '에이스핏', tag: '안정화', img: '/_blob/eb94b9511419f15d722b3e11979297ea', votes: 1420, prev: 5 },
+        { id: 'i7', name: '리커버리 슬라이드', brand: '스프린트랩', tag: '회복용', img: '/_blob/587cfddb0e131f3cff225c343fed07e2', votes: 988, prev: 7 }
+      ],
+      voted: [],
+      saved: false
+    };
+  }
+  componentDidMount() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('voted_items') || '[]');
+      if (Array.isArray(saved)) this.setState({ voted: saved });
+    } catch (e) {}
+  }
+  sorted(items) {
+    return [...items].sort((a, b) => b.votes - a.votes);
+  }
+  vote(id) {
+    if (this.state.voted.includes(id)) return;
+    const prevOrder = this.sorted(this.state.items);
+    const items = this.state.items.map((x) => ({ ...x, prev: prevOrder.findIndex((y) => y.id === x.id) + 1, votes: x.id === id ? x.votes + 1 : x.votes }));
+    const voted = [...this.state.voted, id];
+    try { localStorage.setItem('voted_items', JSON.stringify(voted)); } catch (e) {}
+    this.setState({ items, voted });
+  }
+  renderVals() {
+    const badges = [
+      { bg: '#FBBF24', fg: '#78350F' },
+      { bg: '#E5E7EB', fg: '#374151' },
+      { bg: '#FED7AA', fg: '#9A3412' }
+    ];
+    const total = this.state.items.reduce((s, x) => s + x.votes, 0);
+    const sorted = this.sorted(this.state.items);
+    const max = sorted[0].votes;
+    const rows = sorted.map((x, i) => {
+      const voted = this.state.voted.includes(x.id);
+      const badge = badges[i] || { bg: '#F3F4F6', fg: '#4B5563' };
+      const label = x.votes.toLocaleString('ko-KR');
+      const d = x.prev - (i + 1);
+      return {
+        ...x,
+        rank: i + 1,
+        badgeBg: badge.bg,
+        badgeFg: badge.fg,
+        deltaLabel: d > 0 ? '▲' + d : d < 0 ? '▼' + (-d) : '–',
+        deltaColor: d > 0 ? '#1D4ED8' : d < 0 ? '#B91C1C' : '#6B7280',
+        share: (x.votes / total * 100).toFixed(1),
+        barW: Math.round(x.votes / max * 100) + '%',
+        barColor: i === 0 ? '#2563EB' : '#93C5FD',
+        votesLabel: label,
+        voted,
+        voteText: voted ? '완료' : '투표',
+        pressed: voted ? 'true' : 'false',
+        voteAria: voted ? x.name + ' 투표 완료, ' + label + '표' : x.name + '에 투표하기, 현재 ' + label + '표',
+        voteBg: voted ? '#2563EB' : '#FFFFFF',
+        voteFg: voted ? '#FFFFFF' : '#374151',
+        voteBd: voted ? '#2563EB' : '#D1D5DB',
+        iconFill: voted ? 'currentColor' : 'none',
+        cursor: voted ? 'default' : 'pointer',
+        border: voted ? '#93C5FD' : '#E5E7EB',
+        ring: voted ? '0 0 0 3px #DBEAFE' : 'none',
+        vote: () => this.vote(x.id)
+      };
+    });
+    const colors = ['#2563EB', '#60A5FA', '#F59E0B'];
+    const top = sorted.slice(0, 3);
+    const legend = top.map((x, i) => ({ name: x.name, share: (x.votes / total * 100).toFixed(1), color: colors[i] }));
+    const pct = (x) => (x.votes / total * 100).toFixed(1) + '%';
+    const votedCount = this.state.voted.filter((id) => this.state.items.some((x) => x.id === id)).length;
+    return {
+      rows,
+      legend,
+      w1: pct(top[0]), w2: pct(top[1]), w3: pct(top[2]),
+      totalLabel: total.toLocaleString('ko-KR'),
+      votedCount,
+      savedPressed: this.state.saved ? 'true' : 'false',
+      saveAria: this.state.saved ? '저장됨' : '저장하기',
+      saveFill: this.state.saved ? 'currentColor' : 'none',
+      saveFg: this.state.saved ? '#2563EB' : '#111827',
+      toggleSave: () => this.setState({ saved: !this.state.saved })
+    };
+  }
+}
+</script>
+</body>
+</html>

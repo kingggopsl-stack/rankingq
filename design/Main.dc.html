@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>RankingQ 홈</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.card{transition:transform .15s ease, box-shadow .15s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(17,24,39,.10)}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F9FAFB; color: #111827; font-family: 'Noto Sans KR', system-ui, sans-serif; letter-spacing: -0.01em">
+
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.96); border-bottom: 1px solid #E5E7EB; backdrop-filter: blur(8px)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; min-height: 68px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #111827">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: #2563EB; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px">Q</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.03em">RankingQ</span>
+</a>
+<nav aria-label="주요 메뉴" style="display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 auto">
+<a href="Main.dc.html" aria-current="page" style="display: inline-flex; align-items: center; height: 44px; padding: 0 12px; font-size: 15px; font-weight: 700; color: #2563EB; text-decoration: none; box-shadow: inset 0 -2px 0 #2563EB">홈</a>
+<a href="MobileRising.dc.html" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; font-size: 15px; font-weight: 500; color: #374151; text-decoration: none">실시간 급상승<span style="width: 6px; height: 6px; border-radius: 50%; background: #EF4444"></span></a>
+<a href="#" style="display: inline-flex; align-items: center; height: 44px; padding: 0 12px; font-size: 15px; font-weight: 500; color: #374151; text-decoration: none">명예의 전당</a>
+<a href="#" style="display: inline-flex; align-items: center; height: 44px; padding: 0 12px; font-size: 15px; font-weight: 500; color: #374151; text-decoration: none">카테고리</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px">
+<label style="display: flex; align-items: center; gap: 8px; height: 44px; width: 240px; padding: 0 14px; border-radius: 12px; background: #F3F4F6; color: #6B7280">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+<span class="sr">랭킹 검색</span>
+<input type="search" placeholder="랭킹, 제품, 브랜드 검색" style="flex: 1; min-width: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; color: #111827; outline: none">
+</label>
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 12px; background: #2563EB; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+랭킹 제안하기
+</a>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 28px 24px 80px; display: flex; flex-direction: column; gap: 40px">
+
+<section aria-label="이번 주 가장 뜨거운 랭킹" style="position: relative; border-radius: 24px; overflow: hidden; background: #111827; min-height: 440px; display: flex">
+<img src="/_blob/9a57ed45e7d4195ccacdb0cbbf3a7226" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55">
+<div style="position: relative; flex: 1; padding: 48px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
+<div style="flex: 1 1 460px; max-width: 600px; display: flex; flex-direction: column; gap: 18px; color: #FFFFFF">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #F97316; color: #111827; font-size: 13px; font-weight: 700">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+이번 주 가장 뜨거운 랭킹</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.16); font-size: 13px; font-weight: 700">에디터 큐레이션</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.16); font-size: 13px; font-weight: 700"><span style="width: 7px; height: 7px; border-radius: 50%; background: #4ADE80"></span>지금 1,482명 투표 중</span>
+</div>
+<h1 style="margin: 0; font-size: 52px; line-height: 1.15; font-weight: 900; letter-spacing: -0.04em">2026 러닝화 TOP 7</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #E5E7EB">입문용 데일리화부터 카본 레이싱화까지. 에디터가 한 달 동안 직접 신고 달려본 7켤레, 이제 여러분의 투표로 순위가 정해집니다.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 6px">
+<a href="Detail.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 24px; border-radius: 14px; background: #2563EB; color: #FFFFFF; font-size: 17px; font-weight: 700; text-decoration: none">
+지금 투표하러 가기
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+</a>
+<span style="font-size: 14px; color: #E5E7EB">회원가입 없이 바로 · 투표 마감 D-3</span>
+</div>
+</div>
+
+<div style="flex: 0 1 360px; background: #FFFFFF; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.25)">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700">실시간 TOP 3</h2>
+<span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: #B91C1C"><span style="width: 7px; height: 7px; border-radius: 50%; background: #EF4444"></span>LIVE</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="flex: 0 0 26px; height: 26px; border-radius: 8px; background: #FBBF24; color: #78350F; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px">1</span>
+<img src="/_blob/5d7c52e4ee083e37d12dc2a28e15ad7e" alt="" style="width: 48px; height: 48px; border-radius: 10px; object-fit: cover">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><strong>클라우드 스트라이드 5</strong><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #2563EB">20.4%</span></div>
+<div style="height: 6px; border-radius: 3px; background: #EFF6FF"><div style="width: 100%; height: 6px; border-radius: 3px; background: #2563EB"></div></div>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="flex: 0 0 26px; height: 26px; border-radius: 8px; background: #E5E7EB; color: #374151; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px">2</span>
+<img src="/_blob/c48f976028a1fa4ce9777e84c2f21da4" alt="" style="width: 48px; height: 48px; border-radius: 10px; object-fit: cover">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><strong>템포 레이서 프로</strong><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #374151">18.0%</span></div>
+<div style="height: 6px; border-radius: 3px; background: #EFF6FF"><div style="width: 88%; height: 6px; border-radius: 3px; background: #60A5FA"></div></div>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="flex: 0 0 26px; height: 26px; border-radius: 8px; background: #FED7AA; color: #9A3412; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px">3</span>
+<img src="/_blob/849baf3465989d7bce5546960e241bd1" alt="" style="width: 48px; height: 48px; border-radius: 10px; object-fit: cover">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><strong>데일리 러너 X</strong><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #374151">18.0%</span></div>
+<div style="height: 6px; border-radius: 3px; background: #EFF6FF"><div style="width: 88%; height: 6px; border-radius: 3px; background: #93C5FD"></div></div>
+</div>
+</div>
+<p style="margin: 4px 0 0; padding-top: 12px; border-top: 1px solid #F3F4F6; font-size: 13px; color: #4B5563">2위와 3위는 단 <strong style="color: #111827">1표</strong> 차이예요. 당신의 한 표로 순위가 바뀝니다.</p>
+</div>
+</div>
+</section>
+
+<section aria-label="이용 방법" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="display: flex; align-items: center; gap: 16px; padding: 20px 22px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px">
+<span style="flex: 0 0 48px; height: 48px; border-radius: 14px; background: #EFF6FF; color: #2563EB; display: flex; align-items: center; justify-content: center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M3 12h12"></path><path d="M3 18h8"></path></svg>
+</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 700; color: #2563EB">STEP 1</span><strong style="font-size: 16px">관심 있는 랭킹 고르기</strong><span style="font-size: 13px; color: #4B5563">에디터가 엄선한 후보만 모았어요</span></div>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; padding: 20px 22px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px">
+<span style="flex: 0 0 48px; height: 48px; border-radius: 14px; background: #EFF6FF; color: #2563EB; display: flex; align-items: center; justify-content: center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18v-6H5l7-7 7 7h-4v6H9z"></path></svg>
+</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 700; color: #2563EB">STEP 2</span><strong style="font-size: 16px">버튼 한 번으로 투표</strong><span style="font-size: 13px; color: #4B5563">로그인 없이, 아이템마다 1번</span></div>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; padding: 20px 22px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px">
+<span style="flex: 0 0 48px; height: 48px; border-radius: 14px; background: #EFF6FF; color: #2563EB; display: flex; align-items: center; justify-content: center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="m7 15 4-4 3 3 6-6"></path></svg>
+</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 700; color: #2563EB">STEP 3</span><strong style="font-size: 16px">바뀌는 순위 바로 확인</strong><span style="font-size: 13px; color: #4B5563">투표하면 즉시 순위에 반영돼요</span></div>
+</div>
+</section>
+
+<section aria-labelledby="all-title" style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 id="all-title" style="margin: 0; font-size: 28px; font-weight: 900; letter-spacing: -0.03em">지금 투표할 수 있는 랭킹</h2>
+<p style="margin: 0; font-size: 15px; color: #4B5563">카테고리를 고르고, 마음에 드는 랭킹에 들어가 투표해 보세요</p>
+</div>
+<span style="font-size: 14px; color: #4B5563"><strong style="color: #111827">{{count}}</strong>개의 랭킹</span>
+</div>
+<div role="group" aria-label="카테고리 필터" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{chips}}" as="chip" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{chip.pressed}}" onClick="{{chip.pick}}" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid {{chip.bd}}; background: {{chip.bg}}; color: {{chip.fg}}; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{chip.label}}<span style="font-size: 12px; font-weight: 500; opacity: 0.75">{{chip.n}}</span></button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 4px; border-bottom: 1px solid #E5E7EB">
+<div role="group" aria-label="정렬" style="display: flex; gap: 4px">
+<sc-for list="{{sorts}}" as="s" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="height: 44px; padding: 0 14px; border: 0; background: transparent; color: {{s.fg}}; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: {{s.line}}">{{s.label}}</button>
+</sc-for>
+</div>
+<span style="font-size: 13px; color: #4B5563">순위는 투표 수로만 정해져요 · 광고 없음</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px">
+<sc-for list="{{list}}" as="r" hint-placeholder-count="6">
+<a href="Detail.dc.html" class="card" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 18px; overflow: hidden; text-decoration: none; color: #111827">
+<div style="position: relative; aspect-ratio: 16 / 10; background: #E5E7EB">
+<img src="{{r.img}}" alt="{{r.alt}}" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span style="position: absolute; top: 12px; left: 12px; font-size: 12px; font-weight: 700; color: {{r.ink}}; background: {{r.tint}}; padding: 5px 10px; border-radius: 999px">{{r.category}}</span>
+<span style="position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: #FFFFFF; background: rgba(17,24,39,0.78); padding: 5px 10px; border-radius: 999px">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 18v-6H5l7-7 7 7h-4v6H9z"></path></svg>{{r.votesLabel}}표</span>
+</div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.4">{{r.title}}</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #4B5563; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{r.description}}</p>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: #F9FAFB">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px">
+<span style="font-size: 11px; font-weight: 700; color: #78350F; background: #FBBF24; padding: 2px 6px; border-radius: 6px">1위</span>
+<span style="flex: 1; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.top1}}</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #2563EB">{{r.p1}}%</span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px">
+<span style="font-size: 11px; font-weight: 700; color: #374151; background: #E5E7EB; padding: 2px 6px; border-radius: 6px">2위</span>
+<span style="flex: 1; color: #374151; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.top2}}</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 500; color: #4B5563">{{r.p2}}%</span>
+</div>
+</div>
+<div style="margin-top: auto; padding-top: 6px; display: flex; align-items: center; justify-content: space-between; font-size: 13px">
+<span style="font-weight: 700; color: {{r.dueColor}}">{{r.dueLabel}}</span>
+<span style="display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; color: #2563EB">투표하러 가기
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span>
+</div>
+</div>
+</a>
+</sc-for>
+</div>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 48px; text-align: center; background: #FFFFFF; border: 1px dashed #D1D5DB; border-radius: 16px; color: #4B5563">이 카테고리에는 아직 랭킹이 없어요. 첫 랭킹을 제안해 보세요!</p>
+</sc-if>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 36px 40px; border-radius: 20px; background: #EFF6FF; border: 1px solid #DBEAFE">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 560px">
+<span style="font-size: 13px; font-weight: 700; color: #1D4ED8">커뮤니티와 함께 만드는 랭킹</span>
+<h2 style="margin: 0; font-size: 26px; font-weight: 900; letter-spacing: -0.03em">찾으시는 랭킹이 없나요?</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #374151">원하는 주제를 제안해 주세요. 추천이 100개 이상 모이면 에디터가 후보를 골라 새 랭킹을 열어 드려요.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; height: 48px; padding: 0 20px; border-radius: 12px; background: #2563EB; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+랭킹 주제 제안하기</a>
+<a href="#" style="display: inline-flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 12px; background: #FFFFFF; border: 1px solid #D1D5DB; color: #111827; font-size: 15px; font-weight: 700; text-decoration: none">전체 카테고리 보기</a>
+</div>
+</section>
+</main>
+
+<footer style="border-top: 1px solid #E5E7EB; background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 28px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px">
+<div style="flex: 1 1 280px; max-width: 360px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">RankingQ</span>
+<p style="margin: 0; font-size: 13px; line-height: 1.7; color: #4B5563">에디터가 고른 후보에 사용자가 직접 투표해 순위를 정하는 하이브리드 랭킹 플랫폼입니다.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; font-size: 13px">
+<div style="display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 14px">카테고리</strong><a href="#" style="color: #4B5563; text-decoration: none">라이프스타일</a><a href="#" style="color: #4B5563; text-decoration: none">테크/AI</a><a href="#" style="color: #4B5563; text-decoration: none">스포츠</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 14px">서비스</strong><a href="MobileRising.dc.html" style="color: #4B5563; text-decoration: none">실시간 급상승</a><a href="#" style="color: #4B5563; text-decoration: none">명예의 전당</a><a href="#" style="color: #4B5563; text-decoration: none">랭킹 제안</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 14px">정책</strong><a href="#" style="color: #4B5563; text-decoration: none">랭킹 선정 기준</a><a href="#" style="color: #4B5563; text-decoration: none">투표 운영 정책</a><a href="#" style="color: #4B5563; text-decoration: none">개인정보처리방침</a></div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 20px; border-top: 1px solid #F3F4F6; font-size: 12px; color: #4B5563">
+<span>© 2026 RankingQ</span>
+<span>일부 링크는 제휴 링크이며 구매 시 수수료를 받을 수 있지만, 순위에는 영향을 주지 않습니다.</span>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2560}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: '전체', sort: 'popular' };
+  }
+  data() {
+    return [
+      { n: 9, title: '2026 러닝화 TOP 7', category: '스포츠', votes: 13943, due: 3, img: '/_blob/b872e0cb691758fa0c35b3e2c5b5a113', alt: '마라톤 대회에서 달리는 러너들', top1: '클라우드 스트라이드 5', p1: 20, top2: '템포 레이서 프로', p2: 18, description: '입문자부터 기록을 노리는 러너까지, 에디터가 직접 신고 달려본 러닝화.' },
+      { n: 8, title: '업무용 AI 글쓰기 도구 TOP 8', category: '테크/AI', votes: 11356, due: 5, img: '/_blob/dd97215bfe6ca817f9ea0937391c2168', alt: '책상 위의 노트북', top1: '라이트메이트 AI', p1: 31, top2: '노트플로우', p2: 26, description: '보고서, 메일, 기획서 초안까지. 한국어 품질과 가격을 기준으로 비교했어요.' },
+      { n: 7, title: '노이즈캔슬링 헤드폰 TOP 7', category: '테크/AI', votes: 10045, due: 99, img: '/_blob/e26cb044871bfe17f349da6ff5c8e181', alt: '무선 헤드폰', top1: '사일런스 원', p1: 34, top2: '큐어 사운드 프로', p2: 27, description: '출퇴근 지하철 소음을 얼마나 줄여주는지 실제 환경에서 측정했습니다.' },
+      { n: 6, title: '재택근무 기계식 키보드 TOP 7', category: '테크/AI', votes: 9812, due: 1, img: '/_blob/a9584cc65944e4a473f069322ceaa6ec', alt: '기계식 키보드', top1: '타입랩 K8', p1: 29, top2: '무브키 75', p2: 24, description: '타건감, 소음, 멀티 페어링까지 하루 8시간 써보고 고른 키보드.' },
+      { n: 5, title: '데일리 선크림 TOP 10', category: '뷰티', votes: 8967, due: 7, img: '/_blob/de628bd9d9747e1471f069e9bd372cfe', alt: '선크림을 든 손', top1: '데일리 쉴드 50+', p1: 22, top2: '아쿠아 선젤', p2: 19, description: '백탁 없이 매일 바르기 좋은 선크림을 피부 타입별로 정리했어요.' },
+      { n: 4, title: '1인 가구 에어프라이어 TOP 5', category: '라이프스타일', votes: 7204, due: 99, img: '/_blob/90d0052cf5c62cf3667e8b5e3a2b0299', alt: '에어프라이어', top1: '쿡미니 3.5L', p1: 38, top2: '에어쿡 듀오', p2: 30, description: '작은 주방에도 들어가는 크기, 세척 편의성을 중심으로 골랐습니다.' },
+      { n: 3, title: '편의점 단백질 간식 TOP 10', category: '푸드', votes: 6118, due: 2, img: '/_blob/556b4fc387d1578fae4e2ad0a7d8e812', alt: '그래놀라 바', top1: '프로틴바 크런치', p1: 25, top2: '그릭 프로틴 볼', p2: 21, description: '단백질 함량과 맛, 가격을 모두 따져본 편의점 간식 랭킹.' },
+      { n: 2, title: '홈트 입문 장비 TOP 6', category: '스포츠', votes: 5430, due: 4, img: '/_blob/4eda6b2e0067fcb35a9b02bd160585f8', alt: '덤벨을 든 사람', top1: '어저스터블 덤벨 20kg', p1: 33, top2: '폼롤러 슬림', p2: 24, description: '좁은 방에서도 시작할 수 있는 홈트레이닝 필수 장비.' },
+      { n: 1, title: '캠핑 의자 TOP 5', category: '라이프스타일', votes: 3276, due: 99, img: '/_blob/67d7803ca37ab2dd0db969d8d4b7d45e', alt: '산을 배경으로 놓인 캠핑 의자', top1: '체어 라이트 원', p1: 36, top2: '릴랙스 체어 L', p2: 28, description: '무게, 착좌감, 수납 크기를 비교한 캠핑 의자 추천.' }
+    ];
+  }
+  renderVals() {
+    const tints = {
+      '스포츠': { tint: '#DBEAFE', ink: '#1E40AF' },
+      '테크/AI': { tint: '#EDE9FE', ink: '#5B21B6' },
+      '라이프스타일': { tint: '#FEF3C7', ink: '#92400E' },
+      '뷰티': { tint: '#FCE7F3', ink: '#9D174D' },
+      '푸드': { tint: '#DCFCE7', ink: '#166534' }
+    };
+    const all = this.data();
+    const f = this.state.filter;
+    const sort = this.state.sort;
+    const list = all
+      .filter((r) => f === '전체' || r.category === f)
+      .sort((a, b) => sort === 'latest' ? b.n - a.n : sort === 'deadline' ? a.due - b.due : b.votes - a.votes)
+      .map((r) => ({
+        ...r,
+        tint: tints[r.category].tint,
+        ink: tints[r.category].ink,
+        votesLabel: r.votes.toLocaleString('ko-KR'),
+        dueLabel: r.due === 99 ? '상시 투표' : r.due === 1 ? '오늘 마감 · D-1' : 'D-' + r.due + ' 마감',
+        dueColor: r.due <= 2 ? '#B91C1C' : '#4B5563'
+      }));
+    const cats = ['전체', '라이프스타일', '테크/AI', '스포츠', '뷰티', '푸드'];
+    const chips = cats.map((c) => {
+      const on = c === f;
+      return {
+        label: c,
+        n: c === '전체' ? all.length : all.filter((r) => r.category === c).length,
+        pressed: on ? 'true' : 'false',
+        bg: on ? '#111827' : '#FFFFFF',
+        fg: on ? '#FFFFFF' : '#374151',
+        bd: on ? '#111827' : '#E5E7EB',
+        pick: () => this.setState({ filter: c })
+      };
+    });
+    const sorts = [['popular', '실시간 인기순'], ['latest', '최신 등록순'], ['deadline', '마감 임박순']].map(([k, label]) => ({
+      label,
+      pressed: k === sort ? 'true' : 'false',
+      fg: k === sort ? '#111827' : '#6B7280',
+      line: k === sort ? 'inset 0 -2px 0 #111827' : 'none',
+      pick: () => this.setState({ sort: k })
+    }));
+    return { list, chips, sorts, count: list.length, empty: list.length === 0 };
+  }
+}
+</script>
+</body>
+</html>

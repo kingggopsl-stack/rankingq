@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>RankingQ 브랜드 상세 (모바일)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1600px; overflow: hidden; background: #F9FAFB; color: #111827; font-family: 'Noto Sans KR', system-ui, sans-serif; letter-spacing: -0.01em">
+
+<div style="position: relative; height: 210px; background: #111827">
+<img src="/_blob/c9939750c5b25884738258e40922650a" alt="러닝 용품 매장 내부" style="width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.85">
+<div style="position: absolute; top: 6px; left: 4px; right: 4px; display: flex; justify-content: space-between">
+<a href="MobileProduct.dc.html" aria-label="뒤로 가기" style="width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center; color: #111827">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+<button type="button" aria-label="공유하기" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center; color: #111827; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 13.5 6.8 4"></path><path d="m15.4 6.5-6.8 4"></path></svg></button>
+</div>
+</div>
+
+<section style="position: relative; padding: 0 16px 20px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; margin-top: -36px">
+<span style="width: 72px; height: 72px; border-radius: 20px; border: 4px solid #FFFFFF; background: #2563EB; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.12)">CR</span>
+<button type="button" aria-pressed="{{followPressed}}" onClick="{{toggleFollow}}" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid {{followBd}}; background: {{followBg}}; color: {{followFg}}; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{followLabel}}</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 6px">
+<h1 style="margin: 0; font-size: 24px; font-weight: 900; letter-spacing: -0.03em">클라우드런</h1>
+<span style="display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; color: #1D4ED8; background: #EFF6FF; padding: 3px 7px; border-radius: 6px">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>공식 확인</span>
+</div>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: #4B5563">CLOUDRUN · 러닝화 전문 · 팔로워 {{followers}}명</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.7; color: #374151">“오래 달려도 편한 신발”을 만드는 러닝화 브랜드. 쿠셔닝 중심의 데일리·장거리 모델이 주력이에요.</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="padding: 12px 8px; border-radius: 12px; background: #F9FAFB; text-align: center"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">2<span style="font-family: 'Noto Sans KR', sans-serif; font-size: 13px">개</span></div><span style="font-size: 11px; color: #4B5563">랭킹 진입 제품</span></div>
+<div style="padding: 12px 8px; border-radius: 12px; background: #F9FAFB; text-align: center"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #B45309">1<span style="font-family: 'Noto Sans KR', sans-serif; font-size: 13px">위</span></div><span style="font-size: 11px; color: #4B5563">최고 순위</span></div>
+<div style="padding: 12px 8px; border-radius: 12px; background: #F9FAFB; text-align: center"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">4,607</div><span style="font-size: 11px; color: #4B5563">누적 득표</span></div>
+</div>
+</section>
+
+<div role="tablist" aria-label="브랜드 정보" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+<button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="height: 48px; border: 0; background: transparent; font-family: inherit; font-size: 15px; font-weight: 700; color: {{t.fg}}; box-shadow: {{t.line}}; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</div>
+
+<main style="padding: 16px 16px 110px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{isProducts}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="3">
+<a href="MobileProduct.dc.html" style="display: flex; gap: 12px; padding: 12px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; text-decoration: none; color: #111827">
+<img src="{{p.img}}" alt="{{p.name}} 제품 사진" style="flex: 0 0 88px; width: 88px; height: 88px; border-radius: 12px; object-fit: cover">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; color: {{p.badgeFg}}; background: {{p.badgeBg}}; padding: 2px 8px; border-radius: 6px">{{p.badge}}</span>
+<strong style="font-size: 15px">{{p.name}}</strong>
+<span style="font-size: 12px; color: #4B5563">{{p.ranking}}</span>
+<div style="display: flex; align-items: center; justify-content: space-between; margin-top: 2px">
+<strong style="font-family: 'Space Grotesk', sans-serif; font-size: 15px">{{p.price}}</strong>
+<span style="font-size: 12px; font-weight: 700; color: #2563EB">{{p.votes}}</span>
+</div>
+</div>
+</a>
+</sc-for>
+<div style="padding: 16px; border-radius: 16px; background: #EFF6FF; border: 1px solid #DBEAFE; display: flex; flex-direction: column; gap: 8px">
+<strong style="font-size: 14px">이 브랜드의 다른 제품을 추천하고 싶나요?</strong>
+<span style="font-size: 13px; color: #374151">후보로 제안하면 에디터가 검토 후 랭킹에 올려요.</span>
+<a href="#" style="display: inline-flex; align-items: center; justify-content: center; height: 44px; border-radius: 10px; background: #2563EB; color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none">제품 후보 제안하기</a>
+</div>
+</sc-if>
+<sc-if value="{{isAbout}}" hint-placeholder-val="{{ false }}">
+<section style="padding: 16px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; display: flex; flex-direction: column; gap: 12px; font-size: 14px">
+<div style="display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #F3F4F6"><span style="color: #4B5563">설립</span><strong>2016년</strong></div>
+<div style="display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #F3F4F6"><span style="color: #4B5563">주력 분야</span><strong>쿠셔닝 러닝화</strong></div>
+<div style="display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #F3F4F6"><span style="color: #4B5563">공식 판매처</span><strong>자사몰 외 3곳</strong></div>
+<p style="margin: 0; line-height: 1.7; color: #374151">RankingQ는 브랜드로부터 순위와 관련된 비용을 받지 않아요. 제휴 링크 수수료는 순위에 영향을 주지 않습니다.</p>
+</section>
+</sc-if>
+</main>
+
+<nav aria-label="하단 메뉴" style="position: absolute; left: 0; right: 0; bottom: 0; height: 72px; padding-bottom: 8px; background: #FFFFFF; border-top: 1px solid #E5E7EB; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+<a href="MobileHome.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #4B5563; font-size: 11px; font-weight: 700; text-decoration: none">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg>홈</a>
+<a href="MobileRising.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #4B5563; font-size: 11px; font-weight: 700; text-decoration: none">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"></path><path d="M16 7h6v6"></path></svg>급상승</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #4B5563; font-size: 11px; font-weight: 700; text-decoration: none">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18v-6H5l7-7 7 7h-4v6H9z"></path></svg>내 투표</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #4B5563; font-size: 11px; font-weight: 700; text-decoration: none">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>제안</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { following: false, tab: 'products' };
+  }
+  renderVals() {
+    const f = this.state.following;
+    const tab = this.state.tab;
+    const products = [
+      { name: '클라우드 스트라이드 5', img: '/_blob/5d7c52e4ee083e37d12dc2a28e15ad7e', badge: '현재 1위', badgeBg: '#FBBF24', badgeFg: '#78350F', ranking: '2026 러닝화 TOP 7', price: '159,000원', votes: '2,841표' },
+      { name: '에어라이트 플로우', img: '/_blob/414a37e532d34b50d35a7ffbaf44a66b', badge: '현재 5위 · ▲1', badgeBg: '#EFF6FF', badgeFg: '#1D4ED8', ranking: '2026 러닝화 TOP 7', price: '179,000원', votes: '1,766표' },
+      { name: '클라우드 스트라이드 4', img: '/_blob/3717cf8cf66db288035362b078304633', badge: '명예의 전당', badgeBg: '#F3F4F6', badgeFg: '#374151', ranking: '2025 러닝화 TOP 10 · 최종 2위', price: '139,000원', votes: '투표 종료' }
+    ];
+    const tabs = [['products', '랭킹 제품 3'], ['about', '브랜드 소개']].map(([k, label]) => ({
+      label,
+      sel: k === tab ? 'true' : 'false',
+      fg: k === tab ? '#111827' : '#6B7280',
+      line: k === tab ? 'inset 0 -2px 0 #111827' : 'none',
+      pick: () => this.setState({ tab: k })
+    }));
+    return {
+      products,
+      tabs,
+      isProducts: tab === 'products',
+      isAbout: tab === 'about',
+      followers: (f ? 3215 : 3214).toLocaleString('ko-KR'),
+      followPressed: f ? 'true' : 'false',
+      followLabel: f ? '팔로잉' : '+ 팔로우',
+      followBg: f ? '#FFFFFF' : '#2563EB',
+      followFg: f ? '#111827' : '#FFFFFF',
+      followBd: f ? '#D1D5DB' : '#2563EB',
+      toggleFollow: () => this.setState({ following: !f })
+    };
+  }
+}
+</script>
+</body>
+</html>
