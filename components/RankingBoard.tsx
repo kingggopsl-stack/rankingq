@@ -7,6 +7,7 @@ import { browserSupabase } from "@/lib/supabase/client";
 import { getDeviceId } from "@/lib/device";
 import type { RankingItem, VoteResult } from "@/lib/types";
 import RankingThumb from "./RankingThumb";
+import { COUPANG_DISCLOSURE } from "@/lib/site";
 
 const BADGES = [
   "bg-gold text-gold-ink",
@@ -275,6 +276,9 @@ export default function RankingBoard({ rankingId, initialItems, suggestUrl }: Pr
               );
             })}
           </ol>
+          {items.some((it) => it.affiliate_url) && (
+            <p className="px-1 text-xs leading-relaxed text-muted">{COUPANG_DISCLOSURE}</p>
+          )}
         </section>
       </div>
 
