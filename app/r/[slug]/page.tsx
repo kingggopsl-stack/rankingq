@@ -5,6 +5,7 @@ import { ChevronLeft } from "lucide-react";
 import { categoryOf } from "@/lib/categories";
 import { getPublishedSlugs, getRanking } from "@/lib/queries";
 import RankingBoard from "@/components/RankingBoard";
+import ShareButton from "@/components/ShareButton";
 
 const suggestUrl = process.env.NEXT_PUBLIC_SUGGEST_URL || "#";
 
@@ -20,7 +21,11 @@ export async function generateMetadata({ params }: PageProps<"/r/[slug]">): Prom
   const r = await getRanking(slug);
   if (!r) return { title: "랭킹을 찾을 수 없어요 · 랭킹큐" };
   const description = r.editor_note ?? r.subtitle ?? "로그인 없이 투표하고 실시간 순위를 확인하세요.";
-  return { title: `${r.title} · 랭킹큐`, description, openGraph: { title: r.title, description } };
+  return {
+    title: `${r.title} · 랭킹큐`,
+    description,
+    openGraph: { title: `${r.title} | 실시간 투표`, description, url: `/r/${slug}` },
+  };
 }
 
 export default async function RankingPage({ params }: PageProps<"/r/[slug]">) {
@@ -59,6 +64,7 @@ export default async function RankingPage({ params }: PageProps<"/r/[slug]">) {
               <p className="text-[13px] leading-relaxed text-gray-700">{r.editor_note}</p>
             </div>
           )}
+          <ShareButton rankingId={r.id} title={r.title} />
         </div>
       </section>
 
