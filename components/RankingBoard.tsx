@@ -283,7 +283,7 @@ export default function RankingBoard({ rankingId, initialItems, suggestUrl }: Pr
       </div>
 
       {/* 하단 고정 바: 내 투표 수 + 후보 제안 */}
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/95 backdrop-blur">
+      <div className="rq-bottombar fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]">
           <div className="flex flex-1 flex-col gap-0.5">
             <span className="text-xs text-muted">내가 투표한 후보</span>

@@ -35,3 +35,8 @@ body {
 .legal th, .legal td { border: 1px solid var(--color-line); padding: 8px 10px; text-align: left; vertical-align: top; }
 .legal th { background: var(--color-bg); font-weight: 700; }
 .legal a { color: var(--color-brand-dark); text-decoration: underline; }
+
+/* 랭킹 화면 아래 고정 바가 푸터(회사 정보)를 가리지 않도록 그 높이만큼 아래 여백을 둔다 */
+body:has(.rq-bottombar) {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}

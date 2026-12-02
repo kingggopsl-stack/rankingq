@@ -36,7 +36,7 @@ export default async function RankingPage({ params }: PageProps<"/r/[slug]">) {
   const cat = categoryOf(r.category);
 
   return (
-    <div className="mx-auto max-w-3xl pb-28">
+    <div className="mx-auto max-w-3xl pb-6">
       <section className="border-b border-line bg-card">
         {r.cover_image_url && (
           // eslint-disable-next-line @next/next/no-img-element
