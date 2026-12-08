@@ -1,5 +1,5 @@
 -- npm run content 로 만든 파일입니다. 직접 고치지 말고 content/*.csv 를 고친 뒤 다시 만드세요.
--- 만든 시각: 2026-12-08T02:09:19.795Z
+-- 만든 시각: 2026-12-08T05:13:50.283Z
 -- Supabase → SQL Editor 에 전체를 붙여넣고 Run 하세요. 여러 번 실행해도 됩니다. 투표 수는 그대로 남습니다.
 
 begin;
@@ -11,36 +11,38 @@ on conflict (slug) do update set category = excluded.category, title = excluded.
   editor_note = excluded.editor_note, cover_image_url = excluded.cover_image_url,
   is_published = excluded.is_published, sort_order = excluded.sort_order;
 
-update public.ranking_items i set brand = '어그(UGG)', description = '양털 안감이 발 전체를 감싸 가장 따뜻해요', image_url = null, price_text = null, affiliate_url = null
+update public.ranking_items i set brand = '어그(UGG)', description = '양털 안감이 발 전체를 감싸 가장 따뜻해요', image_url = 'https://image15.coupangcdn.com/image/affiliate/banner/f2725a1ba17be4aa8340f3a7296bbe5c@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/ji66Ogy8d2'
   from public.rankings r where r.id = i.ranking_id and r.slug = 'winter-slippers' and i.name = '스커페트 II';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '스커페트 II', '어그(UGG)', '양털 안감이 발 전체를 감싸 가장 따뜻해요', null, null, null
+  select r.id, '스커페트 II', '어그(UGG)', '양털 안감이 발 전체를 감싸 가장 따뜻해요', 'https://image15.coupangcdn.com/image/affiliate/banner/f2725a1ba17be4aa8340f3a7296bbe5c@2x.jpg', null, 'https://link.coupang.com/a/ji66Ogy8d2'
   from public.rankings r where r.slug = 'winter-slippers'
     and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '스커페트 II');
-update public.ranking_items i set brand = '크록스', description = '가볍고 물에 강해 베란다까지 신기 편해요', image_url = null, price_text = null, affiliate_url = null
+update public.ranking_items i set brand = '크록스', description = '가볍고 물에 강해 베란다까지 신기 편해요', image_url = 'https://image1.coupangcdn.com/image/affiliate/banner/42f77a1272e07faff843d8c2801b4225@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/ji65shWpSS'
   from public.rankings r where r.id = i.ranking_id and r.slug = 'winter-slippers' and i.name = '클래식 라인드 클로그';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '클래식 라인드 클로그', '크록스', '가볍고 물에 강해 베란다까지 신기 편해요', null, null, null
+  select r.id, '클래식 라인드 클로그', '크록스', '가볍고 물에 강해 베란다까지 신기 편해요', 'https://image1.coupangcdn.com/image/affiliate/banner/42f77a1272e07faff843d8c2801b4225@2x.jpg', null, 'https://link.coupang.com/a/ji65shWpSS'
   from public.rankings r where r.slug = 'winter-slippers'
     and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '클래식 라인드 클로그');
-update public.ranking_items i set brand = '버켄스탁', description = '발바닥 모양 깔창이라 오래 서 있어도 편해요', image_url = null, price_text = null, affiliate_url = null
+update public.ranking_items i set brand = '버켄스탁', description = '발바닥 모양 깔창이라 오래 서 있어도 편해요', image_url = 'https://img4a.coupangcdn.com/image/affiliate/banner/fcbcb4fdc7848548b0752a4e06d70959@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/ji7buiBDxt'
   from public.rankings r where r.id = i.ranking_id and r.slug = 'winter-slippers' and i.name = '보스턴 시어링';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '보스턴 시어링', '버켄스탁', '발바닥 모양 깔창이라 오래 서 있어도 편해요', null, null, null
+  select r.id, '보스턴 시어링', '버켄스탁', '발바닥 모양 깔창이라 오래 서 있어도 편해요', 'https://img4a.coupangcdn.com/image/affiliate/banner/fcbcb4fdc7848548b0752a4e06d70959@2x.jpg', null, 'https://link.coupang.com/a/ji7buiBDxt'
   from public.rankings r where r.slug = 'winter-slippers'
     and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '보스턴 시어링');
-update public.ranking_items i set brand = '스케쳐스', description = '발목까지 덮어 바닥 냉기를 막아줘요', image_url = null, price_text = null, affiliate_url = null
-  from public.rankings r where r.id = i.ranking_id and r.slug = 'winter-slippers' and i.name = '코지 캠프파이어';
+update public.ranking_items i set brand = '스케쳐스', description = '발목까지 덮는 패딩 부츠라 동네 마실에 좋아요', image_url = 'https://img2a.coupangcdn.com/image/affiliate/banner/9c286d7e1706bdb2b936cfa84e393d15@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/ji7fvRfZ36'
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'winter-slippers' and i.name = '아치 핏 디스커버 부츠';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '코지 캠프파이어', '스케쳐스', '발목까지 덮어 바닥 냉기를 막아줘요', null, null, null
+  select r.id, '아치 핏 디스커버 부츠', '스케쳐스', '발목까지 덮는 패딩 부츠라 동네 마실에 좋아요', 'https://img2a.coupangcdn.com/image/affiliate/banner/9c286d7e1706bdb2b936cfa84e393d15@2x.jpg', null, 'https://link.coupang.com/a/ji7fvRfZ36'
   from public.rankings r where r.slug = 'winter-slippers'
-    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '코지 캠프파이어');
-update public.ranking_items i set brand = '베어파우', description = '부담 없는 가격의 양털 슬리퍼예요', image_url = null, price_text = null, affiliate_url = null
-  from public.rankings r where r.id = i.ranking_id and r.slug = 'winter-slippers' and i.name = '털슬리퍼';
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '아치 핏 디스커버 부츠');
+update public.ranking_items i set brand = '베어파우', description = '부담 없는 가격의 양털 슬리퍼예요', image_url = 'https://image9.coupangcdn.com/image/affiliate/banner/62bb560a0579d801f95001960f946b2a@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/ji7gZ0g6sm'
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'winter-slippers' and i.name = '캐니언 양털 슬리퍼';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '털슬리퍼', '베어파우', '부담 없는 가격의 양털 슬리퍼예요', null, null, null
+  select r.id, '캐니언 양털 슬리퍼', '베어파우', '부담 없는 가격의 양털 슬리퍼예요', 'https://image9.coupangcdn.com/image/affiliate/banner/62bb560a0579d801f95001960f946b2a@2x.jpg', null, 'https://link.coupang.com/a/ji7gZ0g6sm'
   from public.rankings r where r.slug = 'winter-slippers'
-    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '털슬리퍼');
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '캐니언 양털 슬리퍼');
+delete from public.ranking_items i using public.rankings r
+  where r.id = i.ranking_id and r.slug = 'winter-slippers' and i.votes = 0 and i.name not in ('스커페트 II', '클래식 라인드 클로그', '보스턴 시어링', '아치 핏 디스커버 부츠', '캐니언 양털 슬리퍼');
 
 -- 입문 러닝화 TOP 5
 insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
@@ -79,6 +81,8 @@ insert into public.ranking_items (ranking_id, name, brand, description, image_ur
   select r.id, '고스트', '브룩스', '부드럽고 안정적인 착지감이에요', null, null, null
   from public.rankings r where r.slug = 'running-shoes'
     and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '고스트');
+delete from public.ranking_items i using public.rankings r
+  where r.id = i.ranking_id and r.slug = 'running-shoes' and i.votes = 0 and i.name not in ('에어 줌 페가수스', '노바블라스트', '클리프톤', '프레시폼 880', '고스트');
 
 -- 출근길 텀블러 TOP 5
 insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
@@ -117,6 +121,8 @@ insert into public.ranking_items (ranking_id, name, brand, description, image_ur
   select r.id, '슬림 보온보냉병 MMZ', '타이거', '가방 옆주머니에 들어가는 슬림한 모양이에요', null, null, null
   from public.rankings r where r.slug = 'tumbler'
     and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '슬림 보온보냉병 MMZ');
+delete from public.ranking_items i using public.rankings r
+  where r.id = i.ranking_id and r.slug = 'tumbler' and i.votes = 0 and i.name not in ('퀜처 H2.0 플로우스테이트', '원터치 텀블러 JNL', '스크류 텀블러 SM', '메트로 머그', '슬림 보온보냉병 MMZ');
 
 -- 데일리 샴푸 TOP 5
 insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
@@ -155,6 +161,8 @@ insert into public.ranking_items (ranking_id, name, brand, description, image_ur
   select r.id, '프로폴리테라 샴푸', '엘라스틴', '머릿결이 부드럽게 정리돼요', null, null, null
   from public.rankings r where r.slug = 'daily-shampoo'
     and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '프로폴리테라 샴푸');
+delete from public.ranking_items i using public.rankings r
+  where r.id = i.ranking_id and r.slug = 'daily-shampoo' and i.votes = 0 and i.name not in ('퍼펙트 세럼 샴푸', '함빛 손상케어 샴푸', '두피강화 샴푸', '폴리젠 샴푸', '프로폴리테라 샴푸');
 
 -- 골전도 이어폰 TOP 5
 insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
@@ -193,6 +201,8 @@ insert into public.ranking_items (ranking_id, name, brand, description, image_ur
   select r.id, '러너 프로', '난카', '수영할 때도 쓸 수 있는 방수 모델이에요', null, null, null
   from public.rankings r where r.slug = 'bone-conduction'
     and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '러너 프로');
+delete from public.ranking_items i using public.rankings r
+  where r.id = i.ranking_id and r.slug = 'bone-conduction' and i.votes = 0 and i.name not in ('오픈런 프로 2', '오픈무브', '윙', 'TAA6606', '러너 프로');
 
 -- 3단 자동우산 TOP 5
 insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
@@ -231,6 +241,8 @@ insert into public.ranking_items (ranking_id, name, brand, description, image_ur
   select r.id, '미니 폴딩', '센즈', '비대칭 모양으로 바람을 흘려보내요', null, null, null
   from public.rankings r where r.slug = 'folding-umbrella'
     and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '미니 폴딩');
+delete from public.ranking_items i using public.rankings r
+  where r.id = i.ranking_id and r.slug = 'folding-umbrella' and i.votes = 0 and i.name not in ('송월 3단 자동우산', '3단 완전자동 우산', '토스 3단 자동우산', '메트로', '미니 폴딩');
 
 -- 자취방 무선청소기 TOP 5
 insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
@@ -239,6 +251,8 @@ on conflict (slug) do update set category = excluded.category, title = excluded.
   editor_note = excluded.editor_note, cover_image_url = excluded.cover_image_url,
   is_published = excluded.is_published, sort_order = excluded.sort_order;
 
+delete from public.ranking_items i using public.rankings r
+  where r.id = i.ranking_id and r.slug = 'cordless-vacuum-2026' and i.votes = 0;
 
 -- 매일 바르는 선크림 TOP 5
 insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
@@ -247,6 +261,8 @@ on conflict (slug) do update set category = excluded.category, title = excluded.
   editor_note = excluded.editor_note, cover_image_url = excluded.cover_image_url,
   is_published = excluded.is_published, sort_order = excluded.sort_order;
 
+delete from public.ranking_items i using public.rankings r
+  where r.id = i.ranking_id and r.slug = 'sunscreen-2026' and i.votes = 0;
 
 commit;
 

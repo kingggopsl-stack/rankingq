@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { isCoupangBanner } from "@/lib/images";
+import RankingThumb from "@/components/RankingThumb";
 import { ArrowRight, Plus } from "lucide-react";
 import { getHomeRankings, type RankingSummary } from "@/lib/queries";
 import RankingList from "@/components/RankingList";
@@ -57,11 +59,18 @@ function Hero({ r }: { r: RankingSummary }) {
       href={`/r/${r.slug}`}
       className="relative block h-[340px] overflow-hidden rounded-[20px] bg-ink text-white md:h-[380px]"
     >
-      {r.coverImage ? (
+      {r.coverImage && !isCoupangBanner(r.coverImage) ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={r.coverImage} alt="" className="absolute inset-0 size-full object-cover opacity-50" />
       ) : (
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,#1d4ed8_0,transparent_55%),radial-gradient(circle_at_0%_100%,#7c2d12_0,transparent_50%)] opacity-70" />
+      )}
+      {isCoupangBanner(r.coverImage) && (
+        <RankingThumb
+          src={r.coverImage}
+          alt=""
+          className="absolute top-5 right-5 size-24 rounded-2xl shadow-lg ring-4 ring-white/10 md:top-8 md:right-8 md:size-32"
+        />
       )}
       <div className="absolute inset-0 flex flex-col justify-between p-5 md:p-8">
         <div className="flex flex-wrap gap-1.5">

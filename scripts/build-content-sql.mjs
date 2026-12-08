@@ -5,7 +5,7 @@
 //
 // - 랭킹은 '주소' 기준으로, 후보는 (랭킹주소 + 제품명) 기준으로 찾아 고친다. 없으면 새로 넣는다.
 // - 여러 번 실행해도 되고, 이미 받은 투표 수는 건드리지 않는다.
-// - CSV 에서 뺀 후보는 DB 에서 지우지 않는다. (지우면 그 후보의 투표 기록도 사라지므로 직접 지운다)
+// - CSV 에서 뺀 후보는 투표가 0표일 때만 DB 에서 지운다. (투표를 받은 후보는 기록 보호를 위해 직접 지운다)
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -159,6 +159,13 @@ for (const r of rankings) {
       `    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = ${sql(it.제품명)});`
     );
   }
+  // 표에서 빠진 후보는 아직 투표가 하나도 없을 때만 지운다 (투표를 받은 후보는 직접 지운다)
+  const names = (byRanking.get(r.주소) ?? []).map((it) => sql(it.제품명));
+  out.push(
+    `delete from public.ranking_items i using public.rankings r`,
+    `  where r.id = i.ranking_id and r.slug = ${sql(r.주소)} and i.votes = 0` +
+      (names.length ? ` and i.name not in (${names.join(", ")});` : ";")
+  );
   out.push("");
 }
 out.push("commit;", "");

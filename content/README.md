@@ -48,7 +48,7 @@ Supabase → SQL Editor → `supabase/content.sql` 전체를 붙여넣고 Run.
 1분 안에 사이트에 반영됩니다.
 
 - 여러 번 실행해도 됩니다. 이미 받은 투표 수는 그대로예요.
-- 표에서 후보 줄을 지워도 DB 에서는 지워지지 않아요. 지우려면 Supabase → Table Editor → ranking_items 에서 직접 지우세요.
+- 표에서 후보 줄을 지우거나 제품명을 바꾸면, 그 후보가 아직 0표일 때만 DB 에서도 지워져요. 투표를 받은 후보는 Supabase → Table Editor → ranking_items 에서 직접 지우세요.
 - 랭킹을 내리려면 '공개'를 N 으로 바꾸고 다시 실행하세요.
 
 ## 사진 주의
