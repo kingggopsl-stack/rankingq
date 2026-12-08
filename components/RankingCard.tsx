@@ -29,7 +29,11 @@ export default function RankingCard({ r }: { r: RankingSummary }) {
         </div>
       </div>
       <div className="flex items-center gap-2.5">
-        {r.top ? (
+        {r.totalVotes === 0 ? (
+          <div className="flex h-10 min-w-0 flex-1 items-center rounded-[10px] bg-bg px-2.5 text-[13px] font-bold text-muted">
+            첫 투표로 1위를 정해 주세요
+          </div>
+        ) : r.top ? (
           <div className="flex h-10 min-w-0 flex-1 items-center gap-1.5 rounded-[10px] bg-bg px-2.5 text-[13px]">
             <span className="shrink-0 rounded-md bg-gold px-1.5 py-0.5 text-[11px] font-bold text-gold-ink">1위</span>
             <span className="flex-1 truncate font-bold">{r.top.name}</span>
