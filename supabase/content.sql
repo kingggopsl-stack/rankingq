@@ -1,5 +1,5 @@
 -- npm run content 로 만든 파일입니다. 직접 고치지 말고 content/*.csv 를 고친 뒤 다시 만드세요.
--- 만든 시각: 2026-12-08T05:41:55.287Z
+-- 만든 시각: 2026-12-08T06:01:13.499Z
 -- Supabase → SQL Editor 에 전체를 붙여넣고 Run 하세요. 여러 번 실행해도 됩니다. 투표 수는 그대로 남습니다.
 
 begin;
@@ -171,38 +171,38 @@ on conflict (slug) do update set category = excluded.category, title = excluded.
   editor_note = excluded.editor_note, cover_image_url = excluded.cover_image_url,
   is_published = excluded.is_published, sort_order = excluded.sort_order;
 
-update public.ranking_items i set brand = '샥즈', description = '골전도 이어폰 중 음질이 가장 풍성해요', image_url = null, price_text = null, affiliate_url = null
+update public.ranking_items i set brand = '샥즈', description = '샥즈 최상위 모델로 저음을 보강했어요', image_url = 'https://image7.coupangcdn.com/image/affiliate/banner/c676b8065d95d37ec4d1853f558b01ab@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/jjaEggHh9g'
   from public.rankings r where r.id = i.ranking_id and r.slug = 'bone-conduction' and i.name = '오픈런 프로 2';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '오픈런 프로 2', '샥즈', '골전도 이어폰 중 음질이 가장 풍성해요', null, null, null
+  select r.id, '오픈런 프로 2', '샥즈', '샥즈 최상위 모델로 저음을 보강했어요', 'https://image7.coupangcdn.com/image/affiliate/banner/c676b8065d95d37ec4d1853f558b01ab@2x.jpg', null, 'https://link.coupang.com/a/jjaEggHh9g'
   from public.rankings r where r.slug = 'bone-conduction'
     and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '오픈런 프로 2');
-update public.ranking_items i set brand = '샥즈', description = '골전도 입문용으로 많이 찾는 가성비 모델이에요', image_url = null, price_text = null, affiliate_url = null
+update public.ranking_items i set brand = '샥즈', description = '골전도 입문용으로 많이 찾는 가성비 모델이에요', image_url = 'https://image3.coupangcdn.com/image/affiliate/banner/23bb0d11421e07a8681c74756f49b5ea@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/jjaGlKZAAe'
   from public.rankings r where r.id = i.ranking_id and r.slug = 'bone-conduction' and i.name = '오픈무브';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '오픈무브', '샥즈', '골전도 입문용으로 많이 찾는 가성비 모델이에요', null, null, null
+  select r.id, '오픈무브', '샥즈', '골전도 입문용으로 많이 찾는 가성비 모델이에요', 'https://image3.coupangcdn.com/image/affiliate/banner/23bb0d11421e07a8681c74756f49b5ea@2x.jpg', null, 'https://link.coupang.com/a/jjaGlKZAAe'
   from public.rankings r where r.slug = 'bone-conduction'
     and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '오픈무브');
-update public.ranking_items i set brand = '순토', description = '뒷면 LED가 있어 밤 러닝에 좋아요', image_url = null, price_text = null, affiliate_url = null
+update public.ranking_items i set brand = '순토', description = '뒷면 LED가 있어 밤 러닝에 좋아요', image_url = 'https://img4a.coupangcdn.com/image/affiliate/banner/801ed785b00b6b82700743310543211f@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/jjaHqiXlV6'
   from public.rankings r where r.id = i.ranking_id and r.slug = 'bone-conduction' and i.name = '윙';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '윙', '순토', '뒷면 LED가 있어 밤 러닝에 좋아요', null, null, null
+  select r.id, '윙', '순토', '뒷면 LED가 있어 밤 러닝에 좋아요', 'https://img4a.coupangcdn.com/image/affiliate/banner/801ed785b00b6b82700743310543211f@2x.jpg', null, 'https://link.coupang.com/a/jjaHqiXlV6'
   from public.rankings r where r.slug = 'bone-conduction'
     and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '윙');
-update public.ranking_items i set brand = '필립스', description = '방수가 돼서 땀을 많이 흘려도 괜찮아요', image_url = null, price_text = null, affiliate_url = null
-  from public.rankings r where r.id = i.ranking_id and r.slug = 'bone-conduction' and i.name = 'TAA6606';
+update public.ranking_items i set brand = '필립스', description = '가전 브랜드 필립스의 골전도 무선 헤드셋이에요', image_url = 'https://img1a.coupangcdn.com/image/affiliate/banner/0bdaef6f4aa3b4e1b5c19eb3312ba292@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/jjaIPzM6bC'
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'bone-conduction' and i.name = 'TAA6609';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, 'TAA6606', '필립스', '방수가 돼서 땀을 많이 흘려도 괜찮아요', null, null, null
+  select r.id, 'TAA6609', '필립스', '가전 브랜드 필립스의 골전도 무선 헤드셋이에요', 'https://img1a.coupangcdn.com/image/affiliate/banner/0bdaef6f4aa3b4e1b5c19eb3312ba292@2x.jpg', null, 'https://link.coupang.com/a/jjaIPzM6bC'
   from public.rankings r where r.slug = 'bone-conduction'
-    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = 'TAA6606');
-update public.ranking_items i set brand = '난카', description = '수영할 때도 쓸 수 있는 방수 모델이에요', image_url = null, price_text = null, affiliate_url = null
-  from public.rankings r where r.id = i.ranking_id and r.slug = 'bone-conduction' and i.name = '러너 프로';
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = 'TAA6609');
+update public.ranking_items i set brand = '에이투', description = '소리를 키워 주는 음성 증폭 기능이 있어요', image_url = 'https://image8.coupangcdn.com/image/affiliate/banner/6de43449f1534a61be8af67101d224f1@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/jjaLz2Jsv6'
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'bone-conduction' and i.name = '히어로 본';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '러너 프로', '난카', '수영할 때도 쓸 수 있는 방수 모델이에요', null, null, null
+  select r.id, '히어로 본', '에이투', '소리를 키워 주는 음성 증폭 기능이 있어요', 'https://image8.coupangcdn.com/image/affiliate/banner/6de43449f1534a61be8af67101d224f1@2x.jpg', null, 'https://link.coupang.com/a/jjaLz2Jsv6'
   from public.rankings r where r.slug = 'bone-conduction'
-    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '러너 프로');
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '히어로 본');
 delete from public.ranking_items i using public.rankings r
-  where r.id = i.ranking_id and r.slug = 'bone-conduction' and i.votes = 0 and i.name not in ('오픈런 프로 2', '오픈무브', '윙', 'TAA6606', '러너 프로');
+  where r.id = i.ranking_id and r.slug = 'bone-conduction' and i.votes = 0 and i.name not in ('오픈런 프로 2', '오픈무브', '윙', 'TAA6609', '히어로 본');
 
 -- 3단 자동우산 TOP 5
 insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
