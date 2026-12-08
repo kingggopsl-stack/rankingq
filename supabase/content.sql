@@ -1,5 +1,5 @@
 -- npm run content 로 만든 파일입니다. 직접 고치지 말고 content/*.csv 를 고친 뒤 다시 만드세요.
--- 만든 시각: 2026-12-08T05:21:07.973Z
+-- 만든 시각: 2026-12-08T05:40:03.484Z
 -- Supabase → SQL Editor 에 전체를 붙여넣고 Run 하세요. 여러 번 실행해도 됩니다. 투표 수는 그대로 남습니다.
 
 begin;
@@ -86,43 +86,43 @@ delete from public.ranking_items i using public.rankings r
 
 -- 출근길 텀블러 TOP 5
 insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
-values ('tumbler', 'living', '출근길 텀블러 TOP 5', '보온·보냉, 가방에 넣고 다니는 데일리용', '하루 종일 들고 다녀도 무겁지 않은지와 새지 않는지를 먼저 봤어요.', null, true, 3)
+values ('tumbler', 'living', '출근길 텀블러 TOP 5', '보온·보냉, 매일 들고 다니는 데일리용', '하루 종일 들고 다녀도 무겁지 않은지와 새지 않는지를 먼저 봤어요.', null, true, 3)
 on conflict (slug) do update set category = excluded.category, title = excluded.title, subtitle = excluded.subtitle,
   editor_note = excluded.editor_note, cover_image_url = excluded.cover_image_url,
   is_published = excluded.is_published, sort_order = excluded.sort_order;
 
-update public.ranking_items i set brand = '스탠리', description = '손잡이와 빨대가 있어 들고 다니기 편해요', image_url = null, price_text = null, affiliate_url = null
+update public.ranking_items i set brand = '스탠리', description = '887mL 대용량에 손잡이·빨대가 있어 하루 종일 마시기 좋아요', image_url = 'https://img4c.coupangcdn.com/image/affiliate/banner/95ec7b3e32e60aac4253094e5f404c5f@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/ji88JnarMy'
   from public.rankings r where r.id = i.ranking_id and r.slug = 'tumbler' and i.name = '퀜처 H2.0 플로우스테이트';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '퀜처 H2.0 플로우스테이트', '스탠리', '손잡이와 빨대가 있어 들고 다니기 편해요', null, null, null
+  select r.id, '퀜처 H2.0 플로우스테이트', '스탠리', '887mL 대용량에 손잡이·빨대가 있어 하루 종일 마시기 좋아요', 'https://img4c.coupangcdn.com/image/affiliate/banner/95ec7b3e32e60aac4253094e5f404c5f@2x.jpg', null, 'https://link.coupang.com/a/ji88JnarMy'
   from public.rankings r where r.slug = 'tumbler'
     and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '퀜처 H2.0 플로우스테이트');
-update public.ranking_items i set brand = '써모스', description = '버튼 한 번에 열리고 가벼워요', image_url = null, price_text = null, affiliate_url = null
-  from public.rankings r where r.id = i.ranking_id and r.slug = 'tumbler' and i.name = '원터치 텀블러 JNL';
+update public.ranking_items i set brand = '써모스', description = '버튼 한 번에 열리는 500mL 원터치 텀블러예요', image_url = 'https://image9.coupangcdn.com/image/affiliate/banner/e42621d59fb2ef9f3b5ac18804ecbdf7@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/ji9aXBxb4u'
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'tumbler' and i.name = '뉴 데일리 원터치 텀블러 JNL-505K';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '원터치 텀블러 JNL', '써모스', '버튼 한 번에 열리고 가벼워요', null, null, null
+  select r.id, '뉴 데일리 원터치 텀블러 JNL-505K', '써모스', '버튼 한 번에 열리는 500mL 원터치 텀블러예요', 'https://image9.coupangcdn.com/image/affiliate/banner/e42621d59fb2ef9f3b5ac18804ecbdf7@2x.jpg', null, 'https://link.coupang.com/a/ji9aXBxb4u'
   from public.rankings r where r.slug = 'tumbler'
-    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '원터치 텀블러 JNL');
-update public.ranking_items i set brand = '조지루시', description = '작고 가벼운데 보온력이 좋기로 유명해요', image_url = null, price_text = null, affiliate_url = null
-  from public.rankings r where r.id = i.ranking_id and r.slug = 'tumbler' and i.name = '스크류 텀블러 SM';
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '뉴 데일리 원터치 텀블러 JNL-505K');
+update public.ranking_items i set brand = '조지루시', description = '뚜껑에 고무 패킹이 없어 세척이 간편해요 (360mL)', image_url = 'https://img1a.coupangcdn.com/image/affiliate/banner/7972cd02734c4781aeac8d4dfd5992a0@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/ji9c7nCQdo'
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'tumbler' and i.name = '심리스리드 스크류 텀블러 SU-AA';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '스크류 텀블러 SM', '조지루시', '작고 가벼운데 보온력이 좋기로 유명해요', null, null, null
+  select r.id, '심리스리드 스크류 텀블러 SU-AA', '조지루시', '뚜껑에 고무 패킹이 없어 세척이 간편해요 (360mL)', 'https://img1a.coupangcdn.com/image/affiliate/banner/7972cd02734c4781aeac8d4dfd5992a0@2x.jpg', null, 'https://link.coupang.com/a/ji9c7nCQdo'
   from public.rankings r where r.slug = 'tumbler'
-    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '스크류 텀블러 SM');
-update public.ranking_items i set brand = '락앤락', description = '컵홀더에 쏙 들어가는 가성비 텀블러예요', image_url = null, price_text = null, affiliate_url = null
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '심리스리드 스크류 텀블러 SU-AA');
+update public.ranking_items i set brand = '락앤락', description = '컵홀더에 쏙 들어가는 600mL 가성비 텀블러예요', image_url = 'https://img3a.coupangcdn.com/image/affiliate/banner/c732ac129623ebb351e43bfda8e042b9@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/ji9eNIjuDY'
   from public.rankings r where r.id = i.ranking_id and r.slug = 'tumbler' and i.name = '메트로 머그';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '메트로 머그', '락앤락', '컵홀더에 쏙 들어가는 가성비 텀블러예요', null, null, null
+  select r.id, '메트로 머그', '락앤락', '컵홀더에 쏙 들어가는 600mL 가성비 텀블러예요', 'https://img3a.coupangcdn.com/image/affiliate/banner/c732ac129623ebb351e43bfda8e042b9@2x.jpg', null, 'https://link.coupang.com/a/ji9eNIjuDY'
   from public.rankings r where r.slug = 'tumbler'
     and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '메트로 머그');
-update public.ranking_items i set brand = '타이거', description = '가방 옆주머니에 들어가는 슬림한 모양이에요', image_url = null, price_text = null, affiliate_url = null
-  from public.rankings r where r.id = i.ranking_id and r.slug = 'tumbler' and i.name = '슬림 보온보냉병 MMZ';
+update public.ranking_items i set brand = '타이거', description = '300mL 작은 크기라 작은 가방에도 쏙 들어가요', image_url = 'https://img2a.coupangcdn.com/image/affiliate/banner/a8face885716eb05695b060c4b3518eb@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/ji9fWeuU9I'
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'tumbler' and i.name = '수퍼클린 플러스 컴팩트';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '슬림 보온보냉병 MMZ', '타이거', '가방 옆주머니에 들어가는 슬림한 모양이에요', null, null, null
+  select r.id, '수퍼클린 플러스 컴팩트', '타이거', '300mL 작은 크기라 작은 가방에도 쏙 들어가요', 'https://img2a.coupangcdn.com/image/affiliate/banner/a8face885716eb05695b060c4b3518eb@2x.jpg', null, 'https://link.coupang.com/a/ji9fWeuU9I'
   from public.rankings r where r.slug = 'tumbler'
-    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '슬림 보온보냉병 MMZ');
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '수퍼클린 플러스 컴팩트');
 delete from public.ranking_items i using public.rankings r
-  where r.id = i.ranking_id and r.slug = 'tumbler' and i.votes = 0 and i.name not in ('퀜처 H2.0 플로우스테이트', '원터치 텀블러 JNL', '스크류 텀블러 SM', '메트로 머그', '슬림 보온보냉병 MMZ');
+  where r.id = i.ranking_id and r.slug = 'tumbler' and i.votes = 0 and i.name not in ('퀜처 H2.0 플로우스테이트', '뉴 데일리 원터치 텀블러 JNL-505K', '심리스리드 스크류 텀블러 SU-AA', '메트로 머그', '수퍼클린 플러스 컴팩트');
 
 -- 데일리 샴푸 TOP 5
 insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
