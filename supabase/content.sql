@@ -1,5 +1,5 @@
 -- npm run content 로 만든 파일입니다. 직접 고치지 말고 content/*.csv 를 고친 뒤 다시 만드세요.
--- 만든 시각: 2026-12-08T05:40:03.484Z
+-- 만든 시각: 2026-12-08T05:41:55.287Z
 -- Supabase → SQL Editor 에 전체를 붙여넣고 Run 하세요. 여러 번 실행해도 됩니다. 투표 수는 그대로 남습니다.
 
 begin;
@@ -131,38 +131,38 @@ on conflict (slug) do update set category = excluded.category, title = excluded.
   editor_note = excluded.editor_note, cover_image_url = excluded.cover_image_url,
   is_published = excluded.is_published, sort_order = excluded.sort_order;
 
-update public.ranking_items i set brand = '미쟝센', description = '향이 진하고 오래가는 대용량 샴푸예요', image_url = null, price_text = null, affiliate_url = null
-  from public.rankings r where r.id = i.ranking_id and r.slug = 'daily-shampoo' and i.name = '퍼펙트 세럼 샴푸';
+update public.ranking_items i set brand = '미쟝센', description = '세럼 샴푸 라인의 대표 제품이에요 (530mL)', image_url = 'https://image12.coupangcdn.com/image/affiliate/banner/cf9d486bb78d9dd8101cf3a6b9274de5@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/ji9hS3cZ2a'
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'daily-shampoo' and i.name = '퍼펙트 매직 스트레이트 세럼 샴푸';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '퍼펙트 세럼 샴푸', '미쟝센', '향이 진하고 오래가는 대용량 샴푸예요', null, null, null
+  select r.id, '퍼펙트 매직 스트레이트 세럼 샴푸', '미쟝센', '세럼 샴푸 라인의 대표 제품이에요 (530mL)', 'https://image12.coupangcdn.com/image/affiliate/banner/cf9d486bb78d9dd8101cf3a6b9274de5@2x.jpg', null, 'https://link.coupang.com/a/ji9hS3cZ2a'
   from public.rankings r where r.slug = 'daily-shampoo'
-    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '퍼펙트 세럼 샴푸');
-update public.ranking_items i set brand = '려', description = '한방 향이 은은하게 남아요', image_url = null, price_text = null, affiliate_url = null
-  from public.rankings r where r.id = i.ranking_id and r.slug = 'daily-shampoo' and i.name = '함빛 손상케어 샴푸';
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '퍼펙트 매직 스트레이트 세럼 샴푸');
+update public.ranking_items i set brand = '려', description = '플로럴 파우더리 향의 한방 샴푸예요 (480mL)', image_url = 'https://image13.coupangcdn.com/image/affiliate/banner/f4e3ebebafd9db6d1239228927f7b0ce@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/ji9i2lOoo0'
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'daily-shampoo' and i.name = '함빛 극손상 앤 영양 샴푸';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '함빛 손상케어 샴푸', '려', '한방 향이 은은하게 남아요', null, null, null
+  select r.id, '함빛 극손상 앤 영양 샴푸', '려', '플로럴 파우더리 향의 한방 샴푸예요 (480mL)', 'https://image13.coupangcdn.com/image/affiliate/banner/f4e3ebebafd9db6d1239228927f7b0ce@2x.jpg', null, 'https://link.coupang.com/a/ji9i2lOoo0'
   from public.rankings r where r.slug = 'daily-shampoo'
-    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '함빛 손상케어 샴푸');
-update public.ranking_items i set brand = '라보에이치', description = '거품이 부드럽고 산뜻하게 헹궈져요', image_url = null, price_text = null, affiliate_url = null
-  from public.rankings r where r.id = i.ranking_id and r.slug = 'daily-shampoo' and i.name = '두피강화 샴푸';
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '함빛 극손상 앤 영양 샴푸');
+update public.ranking_items i set brand = '라보에이치', description = '약산성 샴푸에 리필팩이라 경제적이에요 (400mL)', image_url = 'https://image10.coupangcdn.com/image/affiliate/banner/01bcaa1447fdeb449a48bcdfc7676c0b@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/ji9koUzyQC'
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'daily-shampoo' and i.name = '댄드러프클리닉 약산성 샴푸 리필';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '두피강화 샴푸', '라보에이치', '거품이 부드럽고 산뜻하게 헹궈져요', null, null, null
+  select r.id, '댄드러프클리닉 약산성 샴푸 리필', '라보에이치', '약산성 샴푸에 리필팩이라 경제적이에요 (400mL)', 'https://image10.coupangcdn.com/image/affiliate/banner/01bcaa1447fdeb449a48bcdfc7676c0b@2x.jpg', null, 'https://link.coupang.com/a/ji9koUzyQC'
   from public.rankings r where r.slug = 'daily-shampoo'
-    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '두피강화 샴푸');
-update public.ranking_items i set brand = '닥터포헤어', description = '두피가 시원하고 개운한 느낌이에요', image_url = null, price_text = null, affiliate_url = null
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '댄드러프클리닉 약산성 샴푸 리필');
+update public.ranking_items i set brand = '닥터포헤어', description = '500mL 2개에 미니 샴푸까지 오는 구성이에요', image_url = 'https://img3c.coupangcdn.com/image/affiliate/banner/add92c7c2718fb6c10e178dad2879c83@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/ji9mMeEObs'
   from public.rankings r where r.id = i.ranking_id and r.slug = 'daily-shampoo' and i.name = '폴리젠 샴푸';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '폴리젠 샴푸', '닥터포헤어', '두피가 시원하고 개운한 느낌이에요', null, null, null
+  select r.id, '폴리젠 샴푸', '닥터포헤어', '500mL 2개에 미니 샴푸까지 오는 구성이에요', 'https://img3c.coupangcdn.com/image/affiliate/banner/add92c7c2718fb6c10e178dad2879c83@2x.jpg', null, 'https://link.coupang.com/a/ji9mMeEObs'
   from public.rankings r where r.slug = 'daily-shampoo'
     and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '폴리젠 샴푸');
-update public.ranking_items i set brand = '엘라스틴', description = '머릿결이 부드럽게 정리돼요', image_url = null, price_text = null, affiliate_url = null
-  from public.rankings r where r.id = i.ranking_id and r.slug = 'daily-shampoo' and i.name = '프로폴리테라 샴푸';
+update public.ranking_items i set brand = '엘라스틴', description = '피치 블로썸 향의 1L 대용량 2개 구성이에요', image_url = 'https://img5a.coupangcdn.com/image/affiliate/banner/91d0fdf930184ad736cbe5a8edbb876b@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/ji9nWe8L24'
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'daily-shampoo' and i.name = '프로틴 클리닉 10000 샴푸';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '프로폴리테라 샴푸', '엘라스틴', '머릿결이 부드럽게 정리돼요', null, null, null
+  select r.id, '프로틴 클리닉 10000 샴푸', '엘라스틴', '피치 블로썸 향의 1L 대용량 2개 구성이에요', 'https://img5a.coupangcdn.com/image/affiliate/banner/91d0fdf930184ad736cbe5a8edbb876b@2x.jpg', null, 'https://link.coupang.com/a/ji9nWe8L24'
   from public.rankings r where r.slug = 'daily-shampoo'
-    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '프로폴리테라 샴푸');
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '프로틴 클리닉 10000 샴푸');
 delete from public.ranking_items i using public.rankings r
-  where r.id = i.ranking_id and r.slug = 'daily-shampoo' and i.votes = 0 and i.name not in ('퍼펙트 세럼 샴푸', '함빛 손상케어 샴푸', '두피강화 샴푸', '폴리젠 샴푸', '프로폴리테라 샴푸');
+  where r.id = i.ranking_id and r.slug = 'daily-shampoo' and i.votes = 0 and i.name not in ('퍼펙트 매직 스트레이트 세럼 샴푸', '함빛 극손상 앤 영양 샴푸', '댄드러프클리닉 약산성 샴푸 리필', '폴리젠 샴푸', '프로틴 클리닉 10000 샴푸');
 
 -- 골전도 이어폰 TOP 5
 insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
