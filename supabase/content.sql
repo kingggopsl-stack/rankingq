@@ -1,5 +1,5 @@
 -- npm run content 로 만든 파일입니다. 직접 고치지 말고 content/*.csv 를 고친 뒤 다시 만드세요.
--- 만든 시각: 2026-12-08T06:01:13.499Z
+-- 만든 시각: 2026-12-08T06:03:02.127Z
 -- Supabase → SQL Editor 에 전체를 붙여넣고 Run 하세요. 여러 번 실행해도 됩니다. 투표 수는 그대로 남습니다.
 
 begin;
@@ -211,38 +211,38 @@ on conflict (slug) do update set category = excluded.category, title = excluded.
   editor_note = excluded.editor_note, cover_image_url = excluded.cover_image_url,
   is_published = excluded.is_published, sort_order = excluded.sort_order;
 
-update public.ranking_items i set brand = '송월우산', description = '부담 없는 가격의 무난한 국민 우산이에요', image_url = null, price_text = null, affiliate_url = null
-  from public.rankings r where r.id = i.ranking_id and r.slug = 'folding-umbrella' and i.name = '송월 3단 자동우산';
+update public.ranking_items i set brand = '송월우산', description = '펼치면 넉넉한 대형 사이즈에 암막 코팅이에요', image_url = 'https://image9.coupangcdn.com/image/affiliate/banner/4142689c8ff756e2cf25c14c091e52a4@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/jjaNdzQ5wO'
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'folding-umbrella' and i.name = '3단 대형 완전자동 우산';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '송월 3단 자동우산', '송월우산', '부담 없는 가격의 무난한 국민 우산이에요', null, null, null
+  select r.id, '3단 대형 완전자동 우산', '송월우산', '펼치면 넉넉한 대형 사이즈에 암막 코팅이에요', 'https://image9.coupangcdn.com/image/affiliate/banner/4142689c8ff756e2cf25c14c091e52a4@2x.jpg', null, 'https://link.coupang.com/a/jjaNdzQ5wO'
   from public.rankings r where r.slug = 'folding-umbrella'
-    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '송월 3단 자동우산');
-update public.ranking_items i set brand = '협립', description = '오래된 국내 우산 브랜드의 튼튼한 살대예요', image_url = null, price_text = null, affiliate_url = null
-  from public.rankings r where r.id = i.ranking_id and r.slug = 'folding-umbrella' and i.name = '3단 완전자동 우산';
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '3단 대형 완전자동 우산');
+update public.ranking_items i set brand = '협립', description = '오래된 국내 우산 브랜드의 튼튼한 완전자동 우산이에요', image_url = 'https://image1.coupangcdn.com/image/affiliate/banner/80de5199ef33bc6185299d22d438b609@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/jjaOxElLGe'
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'folding-umbrella' and i.name = '3단 70 VIP 완전자동 우산';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '3단 완전자동 우산', '협립', '오래된 국내 우산 브랜드의 튼튼한 살대예요', null, null, null
+  select r.id, '3단 70 VIP 완전자동 우산', '협립', '오래된 국내 우산 브랜드의 튼튼한 완전자동 우산이에요', 'https://image1.coupangcdn.com/image/affiliate/banner/80de5199ef33bc6185299d22d438b609@2x.jpg', null, 'https://link.coupang.com/a/jjaOxElLGe'
   from public.rankings r where r.slug = 'folding-umbrella'
-    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '3단 완전자동 우산');
-update public.ranking_items i set brand = '토스(totes)', description = '가볍고 펴고 접기가 모두 자동이에요', image_url = null, price_text = null, affiliate_url = null
-  from public.rankings r where r.id = i.ranking_id and r.slug = 'folding-umbrella' and i.name = '토스 3단 자동우산';
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '3단 70 VIP 완전자동 우산');
+update public.ranking_items i set brand = '토스(totes)', description = '가볍고 펴고 접기가 모두 자동이에요', image_url = 'https://img1c.coupangcdn.com/image/affiliate/banner/d287022e2de46430e1e52953c6f378a6@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/jjaPEl72Gq'
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'folding-umbrella' and i.name = '솔리드 3단 전자동 우산';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '토스 3단 자동우산', '토스(totes)', '가볍고 펴고 접기가 모두 자동이에요', null, null, null
+  select r.id, '솔리드 3단 전자동 우산', '토스(totes)', '가볍고 펴고 접기가 모두 자동이에요', 'https://img1c.coupangcdn.com/image/affiliate/banner/d287022e2de46430e1e52953c6f378a6@2x.jpg', null, 'https://link.coupang.com/a/jjaPEl72Gq'
   from public.rankings r where r.slug = 'folding-umbrella'
-    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '토스 3단 자동우산');
-update public.ranking_items i set brand = '블런트', description = '바람에 잘 뒤집히지 않는 설계로 유명해요', image_url = null, price_text = null, affiliate_url = null
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '솔리드 3단 전자동 우산');
+update public.ranking_items i set brand = '블런트', description = '바람에 잘 뒤집히지 않는 설계로 유명해요', image_url = 'https://img5c.coupangcdn.com/image/affiliate/banner/5af90eb059f593cbe3e1d8ab6be8abbd@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/jjaRb92TRI'
   from public.rankings r where r.id = i.ranking_id and r.slug = 'folding-umbrella' and i.name = '메트로';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '메트로', '블런트', '바람에 잘 뒤집히지 않는 설계로 유명해요', null, null, null
+  select r.id, '메트로', '블런트', '바람에 잘 뒤집히지 않는 설계로 유명해요', 'https://img5c.coupangcdn.com/image/affiliate/banner/5af90eb059f593cbe3e1d8ab6be8abbd@2x.jpg', null, 'https://link.coupang.com/a/jjaRb92TRI'
   from public.rankings r where r.slug = 'folding-umbrella'
     and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '메트로');
-update public.ranking_items i set brand = '센즈', description = '비대칭 모양으로 바람을 흘려보내요', image_url = null, price_text = null, affiliate_url = null
-  from public.rankings r where r.id = i.ranking_id and r.slug = 'folding-umbrella' and i.name = '미니 폴딩';
+update public.ranking_items i set brand = '에스텐즈', description = '209g 초경량에 햇빛 가리개로도 쓰는 우양산이에요', image_url = 'https://image7.coupangcdn.com/image/affiliate/banner/f86a7dc03c41d2a1e1008f1d568b8e4d@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/jjaTFqiKbs'
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'folding-umbrella' and i.name = '이지클로즈 3단 자동 우양산';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '미니 폴딩', '센즈', '비대칭 모양으로 바람을 흘려보내요', null, null, null
+  select r.id, '이지클로즈 3단 자동 우양산', '에스텐즈', '209g 초경량에 햇빛 가리개로도 쓰는 우양산이에요', 'https://image7.coupangcdn.com/image/affiliate/banner/f86a7dc03c41d2a1e1008f1d568b8e4d@2x.jpg', null, 'https://link.coupang.com/a/jjaTFqiKbs'
   from public.rankings r where r.slug = 'folding-umbrella'
-    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '미니 폴딩');
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '이지클로즈 3단 자동 우양산');
 delete from public.ranking_items i using public.rankings r
-  where r.id = i.ranking_id and r.slug = 'folding-umbrella' and i.votes = 0 and i.name not in ('송월 3단 자동우산', '3단 완전자동 우산', '토스 3단 자동우산', '메트로', '미니 폴딩');
+  where r.id = i.ranking_id and r.slug = 'folding-umbrella' and i.votes = 0 and i.name not in ('3단 대형 완전자동 우산', '3단 70 VIP 완전자동 우산', '솔리드 3단 전자동 우산', '메트로', '이지클로즈 3단 자동 우양산');
 
 -- 자취방 무선청소기 TOP 5
 insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
