@@ -1,5 +1,5 @@
 -- npm run content 로 만든 파일입니다. 직접 고치지 말고 content/*.csv 를 고친 뒤 다시 만드세요.
--- 만든 시각: 2026-12-08T05:13:50.283Z
+-- 만든 시각: 2026-12-08T05:21:07.973Z
 -- Supabase → SQL Editor 에 전체를 붙여넣고 Run 하세요. 여러 번 실행해도 됩니다. 투표 수는 그대로 남습니다.
 
 begin;
@@ -46,43 +46,43 @@ delete from public.ranking_items i using public.rankings r
 
 -- 입문 러닝화 TOP 5
 insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
-values ('running-shoes', 'sports', '입문 러닝화 TOP 5', '10만 원대, 쿠션 좋은 데일리 러닝용', '처음 달리기를 시작하는 분이 오래 신을 수 있는 쿠션과 착화감을 기준으로 골랐어요.', null, true, 2)
+values ('running-shoes', 'sports', '입문 러닝화 TOP 5', '쿠션 좋은 데일리 러닝용', '처음 달리기를 시작하는 분이 오래 신을 수 있는 쿠션과 착화감을 기준으로 골랐어요.', null, true, 2)
 on conflict (slug) do update set category = excluded.category, title = excluded.title, subtitle = excluded.subtitle,
   editor_note = excluded.editor_note, cover_image_url = excluded.cover_image_url,
   is_published = excluded.is_published, sort_order = excluded.sort_order;
 
-update public.ranking_items i set brand = '나이키', description = '누구에게나 무난한 러닝화의 기본이에요', image_url = null, price_text = null, affiliate_url = null
-  from public.rankings r where r.id = i.ranking_id and r.slug = 'running-shoes' and i.name = '에어 줌 페가수스';
+update public.ranking_items i set brand = '나이키', description = '페가수스의 쿠션을 한층 강화한 상위 모델이에요', image_url = 'https://image2.coupangcdn.com/image/affiliate/banner/435aba58738b3375bc8fc0738cd492cc@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/ji7NHYwcVg'
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'running-shoes' and i.name = '페가수스 프리미엄';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '에어 줌 페가수스', '나이키', '누구에게나 무난한 러닝화의 기본이에요', null, null, null
+  select r.id, '페가수스 프리미엄', '나이키', '페가수스의 쿠션을 한층 강화한 상위 모델이에요', 'https://image2.coupangcdn.com/image/affiliate/banner/435aba58738b3375bc8fc0738cd492cc@2x.jpg', null, 'https://link.coupang.com/a/ji7NHYwcVg'
   from public.rankings r where r.slug = 'running-shoes'
-    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '에어 줌 페가수스');
-update public.ranking_items i set brand = '아식스', description = '통통 튀는 쿠션감이 경쾌해요', image_url = null, price_text = null, affiliate_url = null
-  from public.rankings r where r.id = i.ranking_id and r.slug = 'running-shoes' and i.name = '노바블라스트';
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '페가수스 프리미엄');
+update public.ranking_items i set brand = '아식스', description = '통통 튀는 쿠션감이 경쾌해요', image_url = 'https://img1a.coupangcdn.com/image/affiliate/banner/fc2a06361a20232a5d9c57e2c92399a1@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/ji7Mxlb6jI'
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'running-shoes' and i.name = '노바블라스트 6';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '노바블라스트', '아식스', '통통 튀는 쿠션감이 경쾌해요', null, null, null
+  select r.id, '노바블라스트 6', '아식스', '통통 튀는 쿠션감이 경쾌해요', 'https://img1a.coupangcdn.com/image/affiliate/banner/fc2a06361a20232a5d9c57e2c92399a1@2x.jpg', null, 'https://link.coupang.com/a/ji7Mxlb6jI'
   from public.rankings r where r.slug = 'running-shoes'
-    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '노바블라스트');
-update public.ranking_items i set brand = '호카', description = '두툼하고 푹신한 쿠션이 특징이에요', image_url = null, price_text = null, affiliate_url = null
-  from public.rankings r where r.id = i.ranking_id and r.slug = 'running-shoes' and i.name = '클리프톤';
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '노바블라스트 6');
+update public.ranking_items i set brand = '호카', description = '두툼하고 푹신한 쿠션이 특징이에요', image_url = 'https://img1c.coupangcdn.com/image/affiliate/banner/ebd1c3ec9caed992e805006c97f574fc@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/ji7RrkKtiK'
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'running-shoes' and i.name = '클리프톤 10';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '클리프톤', '호카', '두툼하고 푹신한 쿠션이 특징이에요', null, null, null
+  select r.id, '클리프톤 10', '호카', '두툼하고 푹신한 쿠션이 특징이에요', 'https://img1c.coupangcdn.com/image/affiliate/banner/ebd1c3ec9caed992e805006c97f574fc@2x.jpg', null, 'https://link.coupang.com/a/ji7RrkKtiK'
   from public.rankings r where r.slug = 'running-shoes'
-    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '클리프톤');
-update public.ranking_items i set brand = '뉴발란스', description = '발볼 넓은 사이즈를 고를 수 있어요', image_url = null, price_text = null, affiliate_url = null
-  from public.rankings r where r.id = i.ranking_id and r.slug = 'running-shoes' and i.name = '프레시폼 880';
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '클리프톤 10');
+update public.ranking_items i set brand = '뉴발란스', description = '푹신하면서도 흔들림 없는 데일리 러닝화예요', image_url = 'https://image10.coupangcdn.com/image/affiliate/banner/d88f9e787e9f4b9b560fa78d4b4ab183@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/ji7SKwjgSO'
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'running-shoes' and i.name = '프레시폼 X 880v15';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '프레시폼 880', '뉴발란스', '발볼 넓은 사이즈를 고를 수 있어요', null, null, null
+  select r.id, '프레시폼 X 880v15', '뉴발란스', '푹신하면서도 흔들림 없는 데일리 러닝화예요', 'https://image10.coupangcdn.com/image/affiliate/banner/d88f9e787e9f4b9b560fa78d4b4ab183@2x.jpg', null, 'https://link.coupang.com/a/ji7SKwjgSO'
   from public.rankings r where r.slug = 'running-shoes'
-    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '프레시폼 880');
-update public.ranking_items i set brand = '브룩스', description = '부드럽고 안정적인 착지감이에요', image_url = null, price_text = null, affiliate_url = null
-  from public.rankings r where r.id = i.ranking_id and r.slug = 'running-shoes' and i.name = '고스트';
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '프레시폼 X 880v15');
+update public.ranking_items i set brand = '브룩스', description = '발볼 넓은 2E 사이즈에 착지감이 부드러워요', image_url = 'https://img4a.coupangcdn.com/image/affiliate/banner/80866b43d70bce6ce66dec4bf2cb2e53@2x.jpg', price_text = null, affiliate_url = 'https://link.coupang.com/a/ji7TQoaZSS'
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'running-shoes' and i.name = '고스트 (2E 와이드)';
 insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
-  select r.id, '고스트', '브룩스', '부드럽고 안정적인 착지감이에요', null, null, null
+  select r.id, '고스트 (2E 와이드)', '브룩스', '발볼 넓은 2E 사이즈에 착지감이 부드러워요', 'https://img4a.coupangcdn.com/image/affiliate/banner/80866b43d70bce6ce66dec4bf2cb2e53@2x.jpg', null, 'https://link.coupang.com/a/ji7TQoaZSS'
   from public.rankings r where r.slug = 'running-shoes'
-    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '고스트');
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '고스트 (2E 와이드)');
 delete from public.ranking_items i using public.rankings r
-  where r.id = i.ranking_id and r.slug = 'running-shoes' and i.votes = 0 and i.name not in ('에어 줌 페가수스', '노바블라스트', '클리프톤', '프레시폼 880', '고스트');
+  where r.id = i.ranking_id and r.slug = 'running-shoes' and i.votes = 0 and i.name not in ('페가수스 프리미엄', '노바블라스트 6', '클리프톤 10', '프레시폼 X 880v15', '고스트 (2E 와이드)');
 
 -- 출근길 텀블러 TOP 5
 insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
