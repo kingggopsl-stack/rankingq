@@ -3,6 +3,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { serverSupabase } from "./supabase/server";
 import type { Ranking, RankingItem } from "./types";
+import { byRank } from "./rank";
 
 // 홈 카드에 필요한 모양으로 정리한 랭킹
 export type RankingSummary = Pick<
@@ -15,7 +16,7 @@ export type RankingSummary = Pick<
   top: { name: string; percent: number } | null;
 };
 
-type Row = Ranking & { ranking_items: Pick<RankingItem, "name" | "votes" | "image_url">[] };
+type Row = Ranking & { ranking_items: Pick<RankingItem, "id" | "created_at" | "name" | "votes" | "image_url">[] };
 
 // 투표수는 1분마다 새로 가져온다. 상세 화면은 실시간이라 홈은 조금 늦어도 괜찮다.
 export async function getHomeRankings(): Promise<RankingSummary[]> {
@@ -25,14 +26,14 @@ export async function getHomeRankings(): Promise<RankingSummary[]> {
 
   const { data, error } = await serverSupabase()
     .from("rankings")
-    .select("*, ranking_items(name, votes, image_url)")
+    .select("*, ranking_items(id, created_at, name, votes, image_url)")
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: false });
 
   if (error) throw new Error(`랭킹을 불러오지 못했어요: ${error.message}`);
 
   return (data as Row[]).map((r) => {
-    const items = [...r.ranking_items].sort((a, b) => b.votes - a.votes);
+    const items = [...r.ranking_items].sort(byRank);
     const totalVotes = items.reduce((sum, i) => sum + i.votes, 0);
     const first = items[0];
     return {
@@ -74,7 +75,7 @@ export async function getRanking(slug: string): Promise<RankingDetail | null> {
   if (!data) return null;
 
   const { ranking_items, ...ranking } = data as Ranking & { ranking_items: RankingItem[] };
-  return { ...ranking, items: [...ranking_items].sort((a, b) => b.votes - a.votes) };
+  return { ...ranking, items: [...ranking_items].sort(byRank) };
 }
 
 // 빌드할 때 미리 만들어 둘 상세 페이지 주소들

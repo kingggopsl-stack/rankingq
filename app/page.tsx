@@ -66,11 +66,9 @@ function Hero({ r }: { r: RankingSummary }) {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,#1d4ed8_0,transparent_55%),radial-gradient(circle_at_0%_100%,#7c2d12_0,transparent_50%)] opacity-70" />
       )}
       {isCoupangBanner(r.coverImage) && (
-        <RankingThumb
-          src={r.coverImage}
-          alt=""
-          className="absolute top-5 right-5 size-24 rounded-2xl shadow-lg ring-4 ring-white/10 md:top-8 md:right-8 md:size-32"
-        />
+        <div className="absolute top-5 right-5 md:top-8 md:right-8">
+          <RankingThumb src={r.coverImage} alt="" className="size-24 rounded-2xl shadow-lg ring-4 ring-white/10 md:size-32" />
+        </div>
       )}
       <div className="absolute inset-0 flex flex-col justify-between p-5 md:p-8">
         <div className="flex flex-wrap gap-1.5">

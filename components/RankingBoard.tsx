@@ -7,6 +7,7 @@ import { browserSupabase } from "@/lib/supabase/client";
 import { getDeviceId } from "@/lib/device";
 import type { RankingItem, VoteResult } from "@/lib/types";
 import RankingThumb from "./RankingThumb";
+import { byRank } from "@/lib/rank";
 import { COUPANG_DISCLOSURE } from "@/lib/site";
 
 const BADGES = [
@@ -35,7 +36,7 @@ export default function RankingBoard({ rankingId, initialItems, suggestUrl }: Pr
   const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // 처음 화면을 열었을 때의 순위. 이후 순위가 오르내리면 ▲▼로 보여준다.
-  const [baseline] = useState(() => new Map(initialItems.map((it, i) => [it.id, i + 1])));
+  const [baseline] = useState(() => new Map([...initialItems].sort(byRank).map((it, i) => [it.id, i + 1])));
 
   const showToast = useCallback((text: string, ok = false) => {
     clearTimeout(toastTimer.current);
@@ -133,7 +134,7 @@ export default function RankingBoard({ rankingId, initialItems, suggestUrl }: Pr
   );
 
   const sorted = useMemo(
-    () => [...items].sort((a, b) => b.votes - a.votes || a.created_at.localeCompare(b.created_at)),
+    () => [...items].sort(byRank),
     [items]
   );
   const total = sorted.reduce((s, it) => s + it.votes, 0);
