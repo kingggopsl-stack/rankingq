@@ -1,0 +1,256 @@
+-- npm run content 로 만든 파일입니다. 직접 고치지 말고 content/*.csv 를 고친 뒤 다시 만드세요.
+-- 만든 시각: 2026-12-08T02:09:19.795Z
+-- Supabase → SQL Editor 에 전체를 붙여넣고 Run 하세요. 여러 번 실행해도 됩니다. 투표 수는 그대로 남습니다.
+
+begin;
+
+-- 겨울 털실내화 TOP 5
+insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
+values ('winter-slippers', 'living', '겨울 털실내화 TOP 5', '집에서도, 동네 마실에도', '발이 시린 겨울밤에 가장 손이 가는 실내화를 골랐어요. 따뜻함과 함께 미끄럽지 않은지도 봤어요.', null, true, 1)
+on conflict (slug) do update set category = excluded.category, title = excluded.title, subtitle = excluded.subtitle,
+  editor_note = excluded.editor_note, cover_image_url = excluded.cover_image_url,
+  is_published = excluded.is_published, sort_order = excluded.sort_order;
+
+update public.ranking_items i set brand = '어그(UGG)', description = '양털 안감이 발 전체를 감싸 가장 따뜻해요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'winter-slippers' and i.name = '스커페트 II';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '스커페트 II', '어그(UGG)', '양털 안감이 발 전체를 감싸 가장 따뜻해요', null, null, null
+  from public.rankings r where r.slug = 'winter-slippers'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '스커페트 II');
+update public.ranking_items i set brand = '크록스', description = '가볍고 물에 강해 베란다까지 신기 편해요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'winter-slippers' and i.name = '클래식 라인드 클로그';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '클래식 라인드 클로그', '크록스', '가볍고 물에 강해 베란다까지 신기 편해요', null, null, null
+  from public.rankings r where r.slug = 'winter-slippers'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '클래식 라인드 클로그');
+update public.ranking_items i set brand = '버켄스탁', description = '발바닥 모양 깔창이라 오래 서 있어도 편해요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'winter-slippers' and i.name = '보스턴 시어링';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '보스턴 시어링', '버켄스탁', '발바닥 모양 깔창이라 오래 서 있어도 편해요', null, null, null
+  from public.rankings r where r.slug = 'winter-slippers'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '보스턴 시어링');
+update public.ranking_items i set brand = '스케쳐스', description = '발목까지 덮어 바닥 냉기를 막아줘요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'winter-slippers' and i.name = '코지 캠프파이어';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '코지 캠프파이어', '스케쳐스', '발목까지 덮어 바닥 냉기를 막아줘요', null, null, null
+  from public.rankings r where r.slug = 'winter-slippers'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '코지 캠프파이어');
+update public.ranking_items i set brand = '베어파우', description = '부담 없는 가격의 양털 슬리퍼예요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'winter-slippers' and i.name = '털슬리퍼';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '털슬리퍼', '베어파우', '부담 없는 가격의 양털 슬리퍼예요', null, null, null
+  from public.rankings r where r.slug = 'winter-slippers'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '털슬리퍼');
+
+-- 입문 러닝화 TOP 5
+insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
+values ('running-shoes', 'sports', '입문 러닝화 TOP 5', '10만 원대, 쿠션 좋은 데일리 러닝용', '처음 달리기를 시작하는 분이 오래 신을 수 있는 쿠션과 착화감을 기준으로 골랐어요.', null, true, 2)
+on conflict (slug) do update set category = excluded.category, title = excluded.title, subtitle = excluded.subtitle,
+  editor_note = excluded.editor_note, cover_image_url = excluded.cover_image_url,
+  is_published = excluded.is_published, sort_order = excluded.sort_order;
+
+update public.ranking_items i set brand = '나이키', description = '누구에게나 무난한 러닝화의 기본이에요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'running-shoes' and i.name = '에어 줌 페가수스';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '에어 줌 페가수스', '나이키', '누구에게나 무난한 러닝화의 기본이에요', null, null, null
+  from public.rankings r where r.slug = 'running-shoes'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '에어 줌 페가수스');
+update public.ranking_items i set brand = '아식스', description = '통통 튀는 쿠션감이 경쾌해요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'running-shoes' and i.name = '노바블라스트';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '노바블라스트', '아식스', '통통 튀는 쿠션감이 경쾌해요', null, null, null
+  from public.rankings r where r.slug = 'running-shoes'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '노바블라스트');
+update public.ranking_items i set brand = '호카', description = '두툼하고 푹신한 쿠션이 특징이에요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'running-shoes' and i.name = '클리프톤';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '클리프톤', '호카', '두툼하고 푹신한 쿠션이 특징이에요', null, null, null
+  from public.rankings r where r.slug = 'running-shoes'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '클리프톤');
+update public.ranking_items i set brand = '뉴발란스', description = '발볼 넓은 사이즈를 고를 수 있어요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'running-shoes' and i.name = '프레시폼 880';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '프레시폼 880', '뉴발란스', '발볼 넓은 사이즈를 고를 수 있어요', null, null, null
+  from public.rankings r where r.slug = 'running-shoes'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '프레시폼 880');
+update public.ranking_items i set brand = '브룩스', description = '부드럽고 안정적인 착지감이에요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'running-shoes' and i.name = '고스트';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '고스트', '브룩스', '부드럽고 안정적인 착지감이에요', null, null, null
+  from public.rankings r where r.slug = 'running-shoes'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '고스트');
+
+-- 출근길 텀블러 TOP 5
+insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
+values ('tumbler', 'living', '출근길 텀블러 TOP 5', '보온·보냉, 가방에 넣고 다니는 데일리용', '하루 종일 들고 다녀도 무겁지 않은지와 새지 않는지를 먼저 봤어요.', null, true, 3)
+on conflict (slug) do update set category = excluded.category, title = excluded.title, subtitle = excluded.subtitle,
+  editor_note = excluded.editor_note, cover_image_url = excluded.cover_image_url,
+  is_published = excluded.is_published, sort_order = excluded.sort_order;
+
+update public.ranking_items i set brand = '스탠리', description = '손잡이와 빨대가 있어 들고 다니기 편해요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'tumbler' and i.name = '퀜처 H2.0 플로우스테이트';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '퀜처 H2.0 플로우스테이트', '스탠리', '손잡이와 빨대가 있어 들고 다니기 편해요', null, null, null
+  from public.rankings r where r.slug = 'tumbler'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '퀜처 H2.0 플로우스테이트');
+update public.ranking_items i set brand = '써모스', description = '버튼 한 번에 열리고 가벼워요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'tumbler' and i.name = '원터치 텀블러 JNL';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '원터치 텀블러 JNL', '써모스', '버튼 한 번에 열리고 가벼워요', null, null, null
+  from public.rankings r where r.slug = 'tumbler'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '원터치 텀블러 JNL');
+update public.ranking_items i set brand = '조지루시', description = '작고 가벼운데 보온력이 좋기로 유명해요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'tumbler' and i.name = '스크류 텀블러 SM';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '스크류 텀블러 SM', '조지루시', '작고 가벼운데 보온력이 좋기로 유명해요', null, null, null
+  from public.rankings r where r.slug = 'tumbler'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '스크류 텀블러 SM');
+update public.ranking_items i set brand = '락앤락', description = '컵홀더에 쏙 들어가는 가성비 텀블러예요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'tumbler' and i.name = '메트로 머그';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '메트로 머그', '락앤락', '컵홀더에 쏙 들어가는 가성비 텀블러예요', null, null, null
+  from public.rankings r where r.slug = 'tumbler'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '메트로 머그');
+update public.ranking_items i set brand = '타이거', description = '가방 옆주머니에 들어가는 슬림한 모양이에요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'tumbler' and i.name = '슬림 보온보냉병 MMZ';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '슬림 보온보냉병 MMZ', '타이거', '가방 옆주머니에 들어가는 슬림한 모양이에요', null, null, null
+  from public.rankings r where r.slug = 'tumbler'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '슬림 보온보냉병 MMZ');
+
+-- 데일리 샴푸 TOP 5
+insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
+values ('daily-shampoo', 'beauty', '데일리 샴푸 TOP 5', '매일 쓰는 대용량, 드럭스토어 인기템', '향과 거품감처럼 매일 감을 때 느껴지는 사용감을 기준으로 골랐어요.', null, true, 4)
+on conflict (slug) do update set category = excluded.category, title = excluded.title, subtitle = excluded.subtitle,
+  editor_note = excluded.editor_note, cover_image_url = excluded.cover_image_url,
+  is_published = excluded.is_published, sort_order = excluded.sort_order;
+
+update public.ranking_items i set brand = '미쟝센', description = '향이 진하고 오래가는 대용량 샴푸예요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'daily-shampoo' and i.name = '퍼펙트 세럼 샴푸';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '퍼펙트 세럼 샴푸', '미쟝센', '향이 진하고 오래가는 대용량 샴푸예요', null, null, null
+  from public.rankings r where r.slug = 'daily-shampoo'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '퍼펙트 세럼 샴푸');
+update public.ranking_items i set brand = '려', description = '한방 향이 은은하게 남아요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'daily-shampoo' and i.name = '함빛 손상케어 샴푸';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '함빛 손상케어 샴푸', '려', '한방 향이 은은하게 남아요', null, null, null
+  from public.rankings r where r.slug = 'daily-shampoo'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '함빛 손상케어 샴푸');
+update public.ranking_items i set brand = '라보에이치', description = '거품이 부드럽고 산뜻하게 헹궈져요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'daily-shampoo' and i.name = '두피강화 샴푸';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '두피강화 샴푸', '라보에이치', '거품이 부드럽고 산뜻하게 헹궈져요', null, null, null
+  from public.rankings r where r.slug = 'daily-shampoo'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '두피강화 샴푸');
+update public.ranking_items i set brand = '닥터포헤어', description = '두피가 시원하고 개운한 느낌이에요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'daily-shampoo' and i.name = '폴리젠 샴푸';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '폴리젠 샴푸', '닥터포헤어', '두피가 시원하고 개운한 느낌이에요', null, null, null
+  from public.rankings r where r.slug = 'daily-shampoo'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '폴리젠 샴푸');
+update public.ranking_items i set brand = '엘라스틴', description = '머릿결이 부드럽게 정리돼요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'daily-shampoo' and i.name = '프로폴리테라 샴푸';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '프로폴리테라 샴푸', '엘라스틴', '머릿결이 부드럽게 정리돼요', null, null, null
+  from public.rankings r where r.slug = 'daily-shampoo'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '프로폴리테라 샴푸');
+
+-- 골전도 이어폰 TOP 5
+insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
+values ('bone-conduction', 'tech', '골전도 이어폰 TOP 5', '러닝·자전거용, 귀를 막지 않는', '운동하면서도 주변 소리를 들을 수 있는지와 오래 껴도 편한지를 기준으로 골랐어요.', null, true, 5)
+on conflict (slug) do update set category = excluded.category, title = excluded.title, subtitle = excluded.subtitle,
+  editor_note = excluded.editor_note, cover_image_url = excluded.cover_image_url,
+  is_published = excluded.is_published, sort_order = excluded.sort_order;
+
+update public.ranking_items i set brand = '샥즈', description = '골전도 이어폰 중 음질이 가장 풍성해요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'bone-conduction' and i.name = '오픈런 프로 2';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '오픈런 프로 2', '샥즈', '골전도 이어폰 중 음질이 가장 풍성해요', null, null, null
+  from public.rankings r where r.slug = 'bone-conduction'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '오픈런 프로 2');
+update public.ranking_items i set brand = '샥즈', description = '골전도 입문용으로 많이 찾는 가성비 모델이에요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'bone-conduction' and i.name = '오픈무브';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '오픈무브', '샥즈', '골전도 입문용으로 많이 찾는 가성비 모델이에요', null, null, null
+  from public.rankings r where r.slug = 'bone-conduction'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '오픈무브');
+update public.ranking_items i set brand = '순토', description = '뒷면 LED가 있어 밤 러닝에 좋아요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'bone-conduction' and i.name = '윙';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '윙', '순토', '뒷면 LED가 있어 밤 러닝에 좋아요', null, null, null
+  from public.rankings r where r.slug = 'bone-conduction'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '윙');
+update public.ranking_items i set brand = '필립스', description = '방수가 돼서 땀을 많이 흘려도 괜찮아요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'bone-conduction' and i.name = 'TAA6606';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, 'TAA6606', '필립스', '방수가 돼서 땀을 많이 흘려도 괜찮아요', null, null, null
+  from public.rankings r where r.slug = 'bone-conduction'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = 'TAA6606');
+update public.ranking_items i set brand = '난카', description = '수영할 때도 쓸 수 있는 방수 모델이에요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'bone-conduction' and i.name = '러너 프로';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '러너 프로', '난카', '수영할 때도 쓸 수 있는 방수 모델이에요', null, null, null
+  from public.rankings r where r.slug = 'bone-conduction'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '러너 프로');
+
+-- 3단 자동우산 TOP 5
+insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
+values ('folding-umbrella', 'living', '3단 자동우산 TOP 5', '가방에 쏙, 버튼 한 번에 펴지는', '가방에 늘 넣어 다닐 수 있는 무게와 바람 부는 날에도 버티는지를 기준으로 골랐어요.', null, true, 6)
+on conflict (slug) do update set category = excluded.category, title = excluded.title, subtitle = excluded.subtitle,
+  editor_note = excluded.editor_note, cover_image_url = excluded.cover_image_url,
+  is_published = excluded.is_published, sort_order = excluded.sort_order;
+
+update public.ranking_items i set brand = '송월우산', description = '부담 없는 가격의 무난한 국민 우산이에요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'folding-umbrella' and i.name = '송월 3단 자동우산';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '송월 3단 자동우산', '송월우산', '부담 없는 가격의 무난한 국민 우산이에요', null, null, null
+  from public.rankings r where r.slug = 'folding-umbrella'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '송월 3단 자동우산');
+update public.ranking_items i set brand = '협립', description = '오래된 국내 우산 브랜드의 튼튼한 살대예요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'folding-umbrella' and i.name = '3단 완전자동 우산';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '3단 완전자동 우산', '협립', '오래된 국내 우산 브랜드의 튼튼한 살대예요', null, null, null
+  from public.rankings r where r.slug = 'folding-umbrella'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '3단 완전자동 우산');
+update public.ranking_items i set brand = '토스(totes)', description = '가볍고 펴고 접기가 모두 자동이에요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'folding-umbrella' and i.name = '토스 3단 자동우산';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '토스 3단 자동우산', '토스(totes)', '가볍고 펴고 접기가 모두 자동이에요', null, null, null
+  from public.rankings r where r.slug = 'folding-umbrella'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '토스 3단 자동우산');
+update public.ranking_items i set brand = '블런트', description = '바람에 잘 뒤집히지 않는 설계로 유명해요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'folding-umbrella' and i.name = '메트로';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '메트로', '블런트', '바람에 잘 뒤집히지 않는 설계로 유명해요', null, null, null
+  from public.rankings r where r.slug = 'folding-umbrella'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '메트로');
+update public.ranking_items i set brand = '센즈', description = '비대칭 모양으로 바람을 흘려보내요', image_url = null, price_text = null, affiliate_url = null
+  from public.rankings r where r.id = i.ranking_id and r.slug = 'folding-umbrella' and i.name = '미니 폴딩';
+insert into public.ranking_items (ranking_id, name, brand, description, image_url, price_text, affiliate_url)
+  select r.id, '미니 폴딩', '센즈', '비대칭 모양으로 바람을 흘려보내요', null, null, null
+  from public.rankings r where r.slug = 'folding-umbrella'
+    and not exists (select 1 from public.ranking_items i where i.ranking_id = r.id and i.name = '미니 폴딩');
+
+-- 자취방 무선청소기 TOP 5
+insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
+values ('cordless-vacuum-2026', 'living', '자취방 무선청소기 TOP 5', '20만 원 이하, 원룸 기준', '(예시 랭킹 - 숨김)', null, false, 90)
+on conflict (slug) do update set category = excluded.category, title = excluded.title, subtitle = excluded.subtitle,
+  editor_note = excluded.editor_note, cover_image_url = excluded.cover_image_url,
+  is_published = excluded.is_published, sort_order = excluded.sort_order;
+
+
+-- 매일 바르는 선크림 TOP 5
+insert into public.rankings (slug, category, title, subtitle, editor_note, cover_image_url, is_published, sort_order)
+values ('sunscreen-2026', 'beauty', '매일 바르는 선크림 TOP 5', '백탁 없는 데일리용', '(예시 랭킹 - 숨김)', null, false, 91)
+on conflict (slug) do update set category = excluded.category, title = excluded.title, subtitle = excluded.subtitle,
+  editor_note = excluded.editor_note, cover_image_url = excluded.cover_image_url,
+  is_published = excluded.is_published, sort_order = excluded.sort_order;
+
+
+commit;
+
+-- 확인: 랭킹별 후보 수와 투표 수
+select r.sort_order, r.slug, r.title, r.is_published, count(i.id) as 후보수, coalesce(sum(i.votes), 0) as 투표수
+from public.rankings r left join public.ranking_items i on i.ranking_id = r.id
+group by r.id order by r.sort_order;
